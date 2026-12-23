@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-20-pir",
-  "documentCount": 150,
+  "version": "2026-12-23-sociology",
+  "documentCount": 175,
   "items": [
     {
       "id": "intro-to-psychology",
@@ -1428,6 +1428,238 @@
       "order": 4,
       "path": "documents/pir/05_Why_Relationships_Now_Feel_Harder_Than_Ever.json",
       "download": "documents/pir/05_Why_Relationships_Now_Feel_Harder_Than_Ever.docx"
+    },
+    {
+      "id": "introduction-to-sociology",
+      "name": "Introduction to Sociology",
+      "type": "folder",
+      "parentId": null,
+      "order": 11
+    },
+    {
+      "id": "introduction-to-sociology--01_the_sociological_imagination_part_1",
+      "name": "01 The Sociological Imagination, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 0,
+      "path": "documents/introduction-to-sociology/01_The_Sociological_Imagination_Part_1.json",
+      "download": "documents/introduction-to-sociology/01_The_Sociological_Imagination_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--02_the_sociological_imagination_part_2",
+      "name": "02 The Sociological Imagination, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 1,
+      "path": "documents/introduction-to-sociology/02_The_Sociological_Imagination_Part_2.json",
+      "download": "documents/introduction-to-sociology/02_The_Sociological_Imagination_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--03_culture_and_ethnocentrism_part_1",
+      "name": "03 Culture and Ethnocentrism, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 2,
+      "path": "documents/introduction-to-sociology/03_Culture_and_Ethnocentrism_Part_1.json",
+      "download": "documents/introduction-to-sociology/03_Culture_and_Ethnocentrism_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--04_culture_and_ethnocentrism_part_2",
+      "name": "04 Culture and Ethnocentrism, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 3,
+      "path": "documents/introduction-to-sociology/04_Culture_and_Ethnocentrism_Part_2.json",
+      "download": "documents/introduction-to-sociology/04_Culture_and_Ethnocentrism_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--05_conformity_and_isolation",
+      "name": "05 Conformity and Isolation",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 4,
+      "path": "documents/introduction-to-sociology/05_Conformity_and_Isolation.json",
+      "download": "documents/introduction-to-sociology/05_Conformity_and_Isolation.docx"
+    },
+    {
+      "id": "introduction-to-sociology--06_selves_and_interaction_part_1",
+      "name": "06 Selves and Interaction, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 5,
+      "path": "documents/introduction-to-sociology/06_Selves_and_Interaction_Part_1.json",
+      "download": "documents/introduction-to-sociology/06_Selves_and_Interaction_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--07_selves_and_interaction_part_2",
+      "name": "07 Selves and Interaction, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 6,
+      "path": "documents/introduction-to-sociology/07_Selves_and_Interaction_Part_2.json",
+      "download": "documents/introduction-to-sociology/07_Selves_and_Interaction_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--08_deviance_part_1",
+      "name": "08 Deviance, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 7,
+      "path": "documents/introduction-to-sociology/08_Deviance_Part_1.json",
+      "download": "documents/introduction-to-sociology/08_Deviance_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--09_deviance_part_2",
+      "name": "09 Deviance, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 8,
+      "path": "documents/introduction-to-sociology/09_Deviance_Part_2.json",
+      "download": "documents/introduction-to-sociology/09_Deviance_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--10_organizations_institutions_and_rules",
+      "name": "10 Organizations, Institutions, and Rules",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 9,
+      "path": "documents/introduction-to-sociology/10_Organizations_Institutions_and_Rules.json",
+      "download": "documents/introduction-to-sociology/10_Organizations_Institutions_and_Rules.docx"
+    },
+    {
+      "id": "introduction-to-sociology--11_media_and_communication_part_1",
+      "name": "11 Media and Communication, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 10,
+      "path": "documents/introduction-to-sociology/11_Media_and_Communication_Part_1.json",
+      "download": "documents/introduction-to-sociology/11_Media_and_Communication_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--12_media_and_communication_part_2",
+      "name": "12 Media and Communication, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 11,
+      "path": "documents/introduction-to-sociology/12_Media_and_Communication_Part_2.json",
+      "download": "documents/introduction-to-sociology/12_Media_and_Communication_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--13_gender_part_1",
+      "name": "13 Gender, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 12,
+      "path": "documents/introduction-to-sociology/13_Gender_Part_1.json",
+      "download": "documents/introduction-to-sociology/13_Gender_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--14_gender_part_2",
+      "name": "14 Gender, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 13,
+      "path": "documents/introduction-to-sociology/14_Gender_Part_2.json",
+      "download": "documents/introduction-to-sociology/14_Gender_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--15_gender_part_3",
+      "name": "15 Gender, Part 3",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 14,
+      "path": "documents/introduction-to-sociology/15_Gender_Part_3.json",
+      "download": "documents/introduction-to-sociology/15_Gender_Part_3.docx"
+    },
+    {
+      "id": "introduction-to-sociology--16_sex_bodies_and_intimacy",
+      "name": "16 Sex, Bodies, and Intimacy",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 15,
+      "path": "documents/introduction-to-sociology/16_Sex_Bodies_and_Intimacy.json",
+      "download": "documents/introduction-to-sociology/16_Sex_Bodies_and_Intimacy.docx"
+    },
+    {
+      "id": "introduction-to-sociology--17_work",
+      "name": "17 Work",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 16,
+      "path": "documents/introduction-to-sociology/17_Work.json",
+      "download": "documents/introduction-to-sociology/17_Work.docx"
+    },
+    {
+      "id": "introduction-to-sociology--18_race_and_ethnicity_part_1",
+      "name": "18 Race and Ethnicity, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 17,
+      "path": "documents/introduction-to-sociology/18_Race_and_Ethnicity_Part_1.json",
+      "download": "documents/introduction-to-sociology/18_Race_and_Ethnicity_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--19_race_and_ethnicity_part_2",
+      "name": "19 Race and Ethnicity, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 18,
+      "path": "documents/introduction-to-sociology/19_Race_and_Ethnicity_Part_2.json",
+      "download": "documents/introduction-to-sociology/19_Race_and_Ethnicity_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--20_power_and_class",
+      "name": "20 Power and Class",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 19,
+      "path": "documents/introduction-to-sociology/20_Power_and_Class.json",
+      "download": "documents/introduction-to-sociology/20_Power_and_Class.docx"
+    },
+    {
+      "id": "introduction-to-sociology--21_political_economy",
+      "name": "21 Political Economy",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 20,
+      "path": "documents/introduction-to-sociology/21_Political_Economy.json",
+      "download": "documents/introduction-to-sociology/21_Political_Economy.docx"
+    },
+    {
+      "id": "introduction-to-sociology--22_the_environment_part_1",
+      "name": "22 The Environment, Part 1",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 21,
+      "path": "documents/introduction-to-sociology/22_The_Environment_Part_1.json",
+      "download": "documents/introduction-to-sociology/22_The_Environment_Part_1.docx"
+    },
+    {
+      "id": "introduction-to-sociology--23_the_environment_part_2",
+      "name": "23 The Environment, Part 2",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 22,
+      "path": "documents/introduction-to-sociology/23_The_Environment_Part_2.json",
+      "download": "documents/introduction-to-sociology/23_The_Environment_Part_2.docx"
+    },
+    {
+      "id": "introduction-to-sociology--24_discussion_of_sidewalk",
+      "name": "24 Discussion of Sidewalk",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 23,
+      "path": "documents/introduction-to-sociology/24_Discussion_of_Sidewalk.json",
+      "download": "documents/introduction-to-sociology/24_Discussion_of_Sidewalk.docx"
+    },
+    {
+      "id": "introduction-to-sociology--25_catastrophe_war_and_terror",
+      "name": "25 Catastrophe, War, and Terror",
+      "type": "file",
+      "parentId": "introduction-to-sociology",
+      "order": 24,
+      "path": "documents/introduction-to-sociology/25_Catastrophe_War_and_Terror.json",
+      "download": "documents/introduction-to-sociology/25_Catastrophe_War_and_Terror.docx"
     }
   ]
 }

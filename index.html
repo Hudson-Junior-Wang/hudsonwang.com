@@ -272,7 +272,7 @@ const qEl = document.getElementById("q");
 let items = [];
 let pinnedOpen = false;
 const expanded = {};
-const NEW_FOLDER = "pir";                       // 最新加入的课程，首页标 New
+const NEW_FOLDER = "introduction-to-sociology"; // 最新加入的课程，首页标 New
 const HUES = ["#9a5b3f","#4f7a6b","#5b6fa6","#a0794a","#8a5a8c","#5f8a9a","#a35d5d","#6b7f4a","#7a6a5b","#4a6f8a","#9a6b7a"];
 document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -490,7 +490,7 @@ function renderHome() {
   pageEl.innerHTML = '<div class="fade"><section class="hero">' +
     '<p class="eyebrow">hudsonwang.com</p>' +
     '<h1 class="title">Notes &amp; Writing</h1>' +
-    '<p class="lead">Structured study notes on psychology, philosophy of mind, neuroscience, and project management — readable online, downloadable as Word.</p>' +
+    '<p class="lead">Structured study notes on psychology, sociology, philosophy of mind, neuroscience, and project management — readable online, downloadable as Word.</p>' +
     '<div class="stats"><div class="stat"><b>' + folders.length + '</b><span>Courses</span></div>' +
     '<div class="stat"><b>' + docs + '</b><span>Documents</span></div></div>' +
     '<button class="home-picker" type="button" data-open-menu>Browse all notes →</button></section>' +
