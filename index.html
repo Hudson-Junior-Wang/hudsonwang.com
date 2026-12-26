@@ -551,7 +551,7 @@ function renderFolder(f) {
   pageEl.innerHTML = '<div class="fade">' + crumb +
     '<p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="title">' + esc(f.name) + '</h1>' + meta +
     (files.length && subfolders.length ? '<p class="sec-h">Overview</p>' : '') +
-    fileList +
+    (fileList || (!subfolders.length ? '<p class="state">No documents yet.</p>' : '')) +
     (subfolders.length && files.length ? '<div style="margin-top:32px">' + sectionCards + '</div>' : sectionCards) +
     '</div>';
   window.scrollTo(0, 0);

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26-eastern-wisdom",
+  "version": "2026-12-26-course-placeholders",
   "documentCount": 480,
   "items": [
     {
@@ -4524,6 +4524,27 @@
       "order": 22,
       "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/023.json",
       "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/023.docx"
+    },
+    {
+      "id": "buss1040",
+      "name": "BUSS1040",
+      "type": "folder",
+      "parentId": null,
+      "order": 13
+    },
+    {
+      "id": "pmgt1860",
+      "name": "PMGT1860",
+      "type": "folder",
+      "parentId": null,
+      "order": 14
+    },
+    {
+      "id": "pmgt1863",
+      "name": "PMGT1863",
+      "type": "folder",
+      "parentId": null,
+      "order": 15
     }
   ]
 }
