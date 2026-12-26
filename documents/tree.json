@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-23-sociology",
-  "documentCount": 175,
+  "version": "2026-12-26-eastern-wisdom",
+  "documentCount": 480,
   "items": [
     {
       "id": "intro-to-psychology",
@@ -1660,6 +1660,2870 @@
       "order": 24,
       "path": "documents/introduction-to-sociology/25_Catastrophe_War_and_Terror.json",
       "download": "documents/introduction-to-sociology/25_Catastrophe_War_and_Terror.docx"
+    },
+    {
+      "id": "eastern-wisdom",
+      "name": "Eastern Wisdom",
+      "type": "folder",
+      "parentId": null,
+      "order": 12
+    },
+    {
+      "id": "eastern-wisdom--liangjiao-shudan",
+      "name": "两教书单",
+      "type": "folder",
+      "parentId": "eastern-wisdom",
+      "order": 3
+    },
+    {
+      "id": "eastern-wisdom--sixiangshi",
+      "name": "中国思想史",
+      "type": "folder",
+      "parentId": "eastern-wisdom",
+      "order": 0
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin",
+      "name": "中国思想史书单 - 按思想核心分类",
+      "type": "folder",
+      "parentId": "eastern-wisdom",
+      "order": 1
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai",
+      "name": "中国思想史书单 - 按朝代分类",
+      "type": "folder",
+      "parentId": "eastern-wisdom",
+      "order": 2
+    },
+    {
+      "id": "eastern-wisdom--xuepai-quanjie",
+      "name": "中国思想史学派全解",
+      "type": "folder",
+      "parentId": "eastern-wisdom--sixiangshi",
+      "order": 1
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin",
+      "name": "第一编 先秦",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 1
+    },
+    {
+      "id": "eastern-wisdom--07-qing",
+      "name": "第七编 清代",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 7
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao",
+      "name": "第三编 魏晋南北朝",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 3
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai",
+      "name": "第九编 近现代（1912—1949）",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 9
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan",
+      "name": "第二编 秦汉",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 2
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan",
+      "name": "第五编 宋辽夏金元",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 5
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing",
+      "name": "第八编 晚清",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 8
+    },
+    {
+      "id": "eastern-wisdom--06-ming",
+      "name": "第六编 明代",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 6
+    },
+    {
+      "id": "eastern-wisdom--11-buyi",
+      "name": "第十一编 补遗专篇",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 11
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai",
+      "name": "第十编 当代（1949—）",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 10
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai",
+      "name": "第四编 隋唐五代",
+      "type": "folder",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 4
+    },
+    {
+      "id": "eastern-wisdom--liangjiao-shudan--001",
+      "name": "佛学书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--liangjiao-shudan",
+      "order": 0,
+      "path": "documents/eastern-wisdom/liangjiao-shudan/001.json",
+      "download": "documents/eastern-wisdom/liangjiao-shudan/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--liangjiao-shudan--002",
+      "name": "道学书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--liangjiao-shudan",
+      "order": 1,
+      "path": "documents/eastern-wisdom/liangjiao-shudan/002.json",
+      "download": "documents/eastern-wisdom/liangjiao-shudan/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--sixiangshi--001",
+      "name": "中国思想史一览",
+      "type": "file",
+      "parentId": "eastern-wisdom--sixiangshi",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--001",
+      "name": "学说总目",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 0,
+      "path": "documents/eastern-wisdom/shudan-hexin/001.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--002",
+      "name": "① 天人之际（天）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 1,
+      "path": "documents/eastern-wisdom/shudan-hexin/002.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--003",
+      "name": "② 道气阴阳（道）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 2,
+      "path": "documents/eastern-wisdom/shudan-hexin/003.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--004",
+      "name": "③ 仁义礼乐（仁）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 3,
+      "path": "documents/eastern-wisdom/shudan-hexin/004.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--005",
+      "name": "④ 心性工夫（心）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 4,
+      "path": "documents/eastern-wisdom/shudan-hexin/005.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--006",
+      "name": "⑤ 空有中道（空）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 5,
+      "path": "documents/eastern-wisdom/shudan-hexin/006.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--007",
+      "name": "⑥ 名法治术（法）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 6,
+      "path": "documents/eastern-wisdom/shudan-hexin/007.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--008",
+      "name": "⑦ 兼爱尚同（兼）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 7,
+      "path": "documents/eastern-wisdom/shudan-hexin/008.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--009",
+      "name": "⑧ 全生养生（生）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 8,
+      "path": "documents/eastern-wisdom/shudan-hexin/009.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--010",
+      "name": "⑨ 知胜权变（胜）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 9,
+      "path": "documents/eastern-wisdom/shudan-hexin/010.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--011",
+      "name": "⑩ 言意训诂（言）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 10,
+      "path": "documents/eastern-wisdom/shudan-hexin/011.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--012",
+      "name": "⑪ 经世制度（经）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 11,
+      "path": "documents/eastern-wisdom/shudan-hexin/012.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--013",
+      "name": "⑫ 天下大同（同）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 12,
+      "path": "documents/eastern-wisdom/shudan-hexin/013.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-hexin--014",
+      "name": "⑬ 三教判摄（通）学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-hexin",
+      "order": 13,
+      "path": "documents/eastern-wisdom/shudan-hexin/014.json",
+      "download": "documents/eastern-wisdom/shudan-hexin/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--001",
+      "name": "学说总目录",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 0,
+      "path": "documents/eastern-wisdom/shudan-chaodai/001.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--002",
+      "name": "01 夏商西周 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 1,
+      "path": "documents/eastern-wisdom/shudan-chaodai/002.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--003",
+      "name": "02 春秋 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 2,
+      "path": "documents/eastern-wisdom/shudan-chaodai/003.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--004",
+      "name": "03 战国 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 3,
+      "path": "documents/eastern-wisdom/shudan-chaodai/004.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--005",
+      "name": "04 秦 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 4,
+      "path": "documents/eastern-wisdom/shudan-chaodai/005.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--006",
+      "name": "05 西汉 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 5,
+      "path": "documents/eastern-wisdom/shudan-chaodai/006.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--007",
+      "name": "06 东汉 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 6,
+      "path": "documents/eastern-wisdom/shudan-chaodai/007.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--008",
+      "name": "07 魏晋 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 7,
+      "path": "documents/eastern-wisdom/shudan-chaodai/008.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--009",
+      "name": "08 南北朝 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 8,
+      "path": "documents/eastern-wisdom/shudan-chaodai/009.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--010",
+      "name": "09 隋唐五代 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 9,
+      "path": "documents/eastern-wisdom/shudan-chaodai/010.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--011",
+      "name": "10 北宋 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 10,
+      "path": "documents/eastern-wisdom/shudan-chaodai/011.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--012",
+      "name": "11 南宋 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 11,
+      "path": "documents/eastern-wisdom/shudan-chaodai/012.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--013",
+      "name": "12 辽、西夏、金 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 12,
+      "path": "documents/eastern-wisdom/shudan-chaodai/013.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--014",
+      "name": "13 元 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 13,
+      "path": "documents/eastern-wisdom/shudan-chaodai/014.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--015",
+      "name": "14 明 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 14,
+      "path": "documents/eastern-wisdom/shudan-chaodai/015.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--016",
+      "name": "15 清初 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 15,
+      "path": "documents/eastern-wisdom/shudan-chaodai/016.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--017",
+      "name": "16 乾嘉 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 16,
+      "path": "documents/eastern-wisdom/shudan-chaodai/017.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--018",
+      "name": "17 晚清 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 17,
+      "path": "documents/eastern-wisdom/shudan-chaodai/018.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--019",
+      "name": "18 近现代 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 18,
+      "path": "documents/eastern-wisdom/shudan-chaodai/019.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--shudan-chaodai--020",
+      "name": "19 当代 学说书单",
+      "type": "file",
+      "parentId": "eastern-wisdom--shudan-chaodai",
+      "order": 19,
+      "path": "documents/eastern-wisdom/shudan-chaodai/020.json",
+      "download": "documents/eastern-wisdom/shudan-chaodai/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--xuepai-quanjie--001",
+      "name": "00 总导读与学派索引",
+      "type": "file",
+      "parentId": "eastern-wisdom--xuepai-quanjie",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--001",
+      "name": "001 巫史传统与甲骨占卜之学",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--002",
+      "name": "002 西周天命观与以德配天思想",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--003",
+      "name": "003 阴阳五行萌芽与春秋和同之辨",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--004",
+      "name": "004 先秦术数、历法与音律之学",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--005",
+      "name": "005 周代礼乐文明与宗法伦理",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--006",
+      "name": "006 礼刑并立与西周法制思想",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--007",
+      "name": "007 上古巫医、祭祀疗疾与早期养生萌芽",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--008",
+      "name": "008 天下共主、封建制度与五服秩序观",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--009",
+      "name": "009 春秋法家先驱与形名之学（子产、邓析、管仲政论）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--010",
+      "name": "010 管子学派与齐法家传统",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--011",
+      "name": "011 孔子学派（儒家源头与仁礼之学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--012",
+      "name": "012 孔门后学与儒家礼学编纂传统",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--013",
+      "name": "013 思孟学派（子思、中庸与出土简帛心性论）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--014",
+      "name": "014 孟子学派（性善、仁政与浩然之气）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--015",
+      "name": "015 告子与战国儒家人性论多元思潮",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--016",
+      "name": "016 荀子学派（性恶、礼法与解蔽正名）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--017",
+      "name": "017 《易传》学派（十翼、阴阳变易与生生之道）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--018",
+      "name": "018 杨朱学派（贵己、贵生、为我）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--019",
+      "name": "019 子华子、詹何与先秦贵生论支派",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--020",
+      "name": "020 老子学派（道法自然、无为与反者道之动）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--021",
+      "name": "021 庄子学派（齐物、逍遥、心斋坐忘与庄子后学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--022",
+      "name": "022 稷下黄老学派（精气、静因之道与道法结合）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--023",
+      "name": "023 战国黄老帛书与黄帝四经之学",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--024",
+      "name": "024 阴阳家学派（邹衍五德终始与大九州）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--025",
+      "name": "025 墨家学派（前期墨家十论与墨者团体）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 24,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/025.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/025.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--026",
+      "name": "026 后期墨家与墨辩学派（墨经、逻辑与科学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 25,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/026.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/026.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--027",
+      "name": "027 名家·惠施与“合同异”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 26,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/027.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/027.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--028",
+      "name": "028 名家·公孙龙与“离坚白”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 27,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/028.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/028.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--029",
+      "name": "029 商鞅与秦法家学派（法治、耕战与弱民强本）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 28,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/029.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/029.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--030",
+      "name": "030 术治与势治学：申不害与慎到学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 29,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/030.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/030.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--031",
+      "name": "031 韩非学派（法术势集大成与解老喻老）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 30,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/031.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/031.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--032",
+      "name": "032 名家言意余绪与邓析、尹文形名学",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 31,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/032.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/032.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--033",
+      "name": "033 纵横家学派（合纵连横与捭阖揣摩）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 32,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/033.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/033.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--034",
+      "name": "034 兵家学派（孙武、孙膑、吴起与兵学诸系）",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 33,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/034.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/034.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--035",
+      "name": "035 农家与许行学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 34,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/035.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/035.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--036",
+      "name": "036 杂家学派与《吕氏春秋》兼取百家",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 35,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/036.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/036.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--037",
+      "name": "037 先秦“言意之辨”与诸子正名总论",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 36,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/037.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/037.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--038",
+      "name": "038 战国儒家制度理想与《礼运》大同小康论",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 37,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/038.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/038.docx"
+    },
+    {
+      "id": "eastern-wisdom--01-xianqin--039",
+      "name": "039 战国诸子互相评断与“百家”自我总结",
+      "type": "file",
+      "parentId": "eastern-wisdom--01-xianqin",
+      "order": 38,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/039.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/01-xianqin/039.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--001",
+      "name": "173 明清之际西学东渐与儒耶会通学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--002",
+      "name": "174 方以智与质测通几学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--003",
+      "name": "175 顾炎武与清代实学考据学风",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--004",
+      "name": "176 黄宗羲与浙东学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--005",
+      "name": "177 王夫之船山学派（船山气学与理势史观）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--006",
+      "name": "178 颜李学派（颜元、李塨）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--007",
+      "name": "179 唐甄与其他皇权批判学派（唐甄、吕留良）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--008",
+      "name": "180 傅山医道与道家养生学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--009",
+      "name": "181 夏峰与二曲心学践履学派（孙奇逢、李颙）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--010",
+      "name": "182 毛奇龄西河辨朱学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--011",
+      "name": "183 清初经典辨伪学派（阎若璩、胡渭）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--012",
+      "name": "184 清初官方程朱理学与桐城派义理",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--013",
+      "name": "185 王常月龙门派戒律内丹学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--014",
+      "name": "186 清代律学与例案考订学派（沈之奇、薛允升）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--015",
+      "name": "187 乾嘉吴派汉学学派（惠栋与吴派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--016",
+      "name": "188 乾嘉皖派与戴震学派（江永、戴震、段玉裁、二王）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--017",
+      "name": "189 清代扬州学派（汪中、焦循、阮元）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--018",
+      "name": "190 清代四库馆学与文献考订学派（纪昀等）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--019",
+      "name": "191 清代训诂音韵、金石与校雠辑佚学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--020",
+      "name": "192 浙东史学与章学诚学派（《文史通义》）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--021",
+      "name": "193 常州今文经学与公羊学派（庄存与、刘逢禄）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--022",
+      "name": "194 清代居士佛学与儒佛会通学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--023",
+      "name": "195 明清伍柳派内丹学派（伍守阳、柳华阳）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--024",
+      "name": "196 清代内丹其他支派（龙门派刘一明、闵一得与李涵虚西派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--025",
+      "name": "197 回儒学派（王岱舆、刘智、马注）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 24,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/025.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/025.docx"
+    },
+    {
+      "id": "eastern-wisdom--07-qing--026",
+      "name": "198 清代温病与医学争鸣诸学派（温疫、温病、火神）",
+      "type": "file",
+      "parentId": "eastern-wisdom--07-qing",
+      "order": 25,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/026.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/07-qing/026.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--001",
+      "name": "058 汉魏名法与刑名学派（曹操、诸葛亮、刘劭）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--002",
+      "name": "059 正始玄学·贵无学派（何晏、王弼）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--003",
+      "name": "060 竹林玄学与“越名教而任自然”学派（阮籍、嵇康）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--004",
+      "name": "061 元康玄学·崇有派与独化派（裴頠、郭象、向秀）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--005",
+      "name": "062 东晋玄学与张湛《列子注》“至虚”说",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--006",
+      "name": "063 魏晋言意之辨与清谈才性名理学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--007",
+      "name": "064 般若学“六家七宗”与格义学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--008",
+      "name": "065 鸠摩罗什与僧肇般若学派（关中般若学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--009",
+      "name": "066 庐山慧远与南方佛教义理学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--010",
+      "name": "067 南北朝涅槃学派与竺道生学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--011",
+      "name": "068 南北朝神灭神不灭论争学派（范缜）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--012",
+      "name": "069 南北朝成实学派（《成实论》宗）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--013",
+      "name": "070 南北朝三论学派（关河三论与三论宗先驱）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--014",
+      "name": "071 地论学派与摄论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--015",
+      "name": "072 早期达摩禅与东山法门学派（北宗禅）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--016",
+      "name": "073 佛教律学学派与戒律中国化（南北朝至四分律宗前）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--017",
+      "name": "074 南北朝佛经译场、译经理论与经录音义学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--018",
+      "name": "075 南北朝律学与儒家礼法之学（魏律、晋律、北魏律、北齐律）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--019",
+      "name": "076 北朝改制与均田、三长制度思想",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--020",
+      "name": "077 葛洪与金丹神仙道学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--021",
+      "name": "078 上清派学派（魏华存、杨羲、许谧、陶弘景）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--022",
+      "name": "079 灵宝派与陆修静科仪学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--023",
+      "name": "080 楼观道与寇谦之新天师道学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--03-weijin-nanbeichao--024",
+      "name": "081 南北朝三教论争学派（白黑论、夷夏论、达性论）",
+      "type": "file",
+      "parentId": "eastern-wisdom--03-weijin-nanbeichao",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/03-weijin-nanbeichao/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--001",
+      "name": "213 马克思主义传播与唯物史观学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--002",
+      "name": "214 新文化运动与国民性批判学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--003",
+      "name": "215 五四无政府主义与工读互助学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--004",
+      "name": "216 自由主义与好政府、人权论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--005",
+      "name": "217 张君劢与“科玄论战”玄学人生观学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--006",
+      "name": "218 丁文江与科学派人生观学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--007",
+      "name": "219 梁漱溟乡村建设与“伦理本位”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--008",
+      "name": "220 晏阳初平民教育与社会改造学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--009",
+      "name": "221 蒋百里现代国防学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--010",
+      "name": "222 全盘西化与本位文化论争学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--011",
+      "name": "223 古史辨派与疑古思潮学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--012",
+      "name": "224 甲骨金石与二重证据考据学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--013",
+      "name": "225 国语白话文与现代语言学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--014",
+      "name": "226 三民主义阐释与力行、唯生哲学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--015",
+      "name": "227 毛泽东实践矛盾论与新民主主义学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--016",
+      "name": "228 熊十力与新唯识论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--017",
+      "name": "229 马一浮与六艺统摄学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--018",
+      "name": "230 冯友兰新理学学派（贞元六书）",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--019",
+      "name": "231 金岳霖道论与逻辑知识论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--020",
+      "name": "232 贺麟新心学与中西会通学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--021",
+      "name": "233 钱穆新儒家史学与文化观学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--022",
+      "name": "234 张岱年“天人五论”与综合创新学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--023",
+      "name": "235 欧阳竟无与支那内学院唯识学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--024",
+      "name": "236 太虚与人生佛教改革学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--09-jinxiandai--025",
+      "name": "237 印顺与人间佛教思想学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--09-jinxiandai",
+      "order": 24,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/025.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/09-jinxiandai/025.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--001",
+      "name": "040 秦代法家治术与帝国律令行政",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--002",
+      "name": "041 汉初黄老学派与休养生息政策",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--003",
+      "name": "042 贾谊与西汉初政论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--004",
+      "name": "043 淮南学派与黄老集大成",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--005",
+      "name": "044 董仲舒与公羊春秋学派（天人感应与大一统）",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--006",
+      "name": "045 汉代今文经学与五经博士学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--007",
+      "name": "046 东汉公羊春秋学派（何休）",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--008",
+      "name": "047 古文经学学派与刘歆争立学官",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--009",
+      "name": "048 郑玄与东汉群经注疏学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--010",
+      "name": "049 汉代元气、象数易学与卦气宇宙论",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--011",
+      "name": "050 汉代史学学派（司马迁与班固）",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--012",
+      "name": "051 汉代谶纬之学与白虎观会议",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--013",
+      "name": "052 汉代儒法合流、盐铁会议与春秋决狱",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--014",
+      "name": "053 汉代黄老养生、方仙道与外丹服食",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--015",
+      "name": "054 东汉元气自然批判学派（王充、桓谭）",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--016",
+      "name": "055 东汉经世政论与批判思潮（王符、仲长统、荀悦）",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--017",
+      "name": "056 道教形成：太平道与五斗米道",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--02-qinhan--018",
+      "name": "057 汉传佛教初传与早期禅数、般若译经",
+      "type": "file",
+      "parentId": "eastern-wisdom--02-qinhan",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/02-qinhan/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--001",
+      "name": "105 宋初三先生学派（胡瑗、孙复、石介）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--002",
+      "name": "106 北宋庆历经世与先忧后乐学派（范仲淹）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--003",
+      "name": "107 周敦颐濂学与太极说",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--004",
+      "name": "108 邵雍先天象数学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--005",
+      "name": "109 张载关学与太虚气论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--006",
+      "name": "110 二程洛学学派（程颢、程颐与洛学传统）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--007",
+      "name": "111 王安石新学学派（荆公新学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--008",
+      "name": "112 司马光朔学与《资治通鉴》学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--009",
+      "name": "113 苏氏蜀学学派（三苏：苏洵、苏轼、苏辙）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--010",
+      "name": "114 道南学派（杨时、罗从彦、李侗）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--011",
+      "name": "115 湖湘学派（胡安国、胡宏、张栻）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--012",
+      "name": "116 朱熹闽学学派（考亭学派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--013",
+      "name": "117 陆九渊心学学派（象山学派与慈湖心学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--014",
+      "name": "118 吕祖谦婺学学派（东莱学派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--015",
+      "name": "119 陈亮永康学派（龙川学派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--016",
+      "name": "120 叶适永嘉学派（水心学派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--017",
+      "name": "121 朱熹后学与元代朱学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--018",
+      "name": "122 宋代禅宗：看话禅、默照禅与文字禅学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--019",
+      "name": "123 宋代天台山家与山外学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--020",
+      "name": "124 宋代莲社净土与禅净合流学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--021",
+      "name": "125 宋代官修方治与老年养生学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--022",
+      "name": "126 宋代兵学与《武经七书》学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--023",
+      "name": "127 宋代守城与军制实战学派（陈规、曾公亮）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--024",
+      "name": "128 辽代华严、密教与佛教艺术学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--025",
+      "name": "129 辽代儒学与汉化文教制度",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 24,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/025.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/025.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--026",
+      "name": "130 西夏文佛经翻译与佛教义学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 25,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/026.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/026.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--027",
+      "name": "131 西夏儒学与《天盛律令》法典学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 26,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/027.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/027.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--028",
+      "name": "132 金代儒学与三教论辩学派（赵秉文、王若虚、李纯甫）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 27,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/028.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/028.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--029",
+      "name": "133 太一教与大道教学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 28,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/029.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/029.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--030",
+      "name": "134 全真道学派（王重阳与全真七子）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 29,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/030.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/030.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--031",
+      "name": "135 宋元内丹南宗学派（张伯端至白玉蟾）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 30,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/031.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/031.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--032",
+      "name": "136 净明道学派（忠孝净明）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 31,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/032.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/032.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--033",
+      "name": "137 河间学派（刘完素与寒凉学说）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 32,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/033.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/033.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--034",
+      "name": "138 易水学派（张元素与脏腑辨证归经说）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 33,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/034.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/034.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--035",
+      "name": "139 攻邪学派（张从正与汗吐下三法）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 34,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/035.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/035.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--036",
+      "name": "140 补土学派（李杲与脾胃内伤论）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 35,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/036.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/036.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--037",
+      "name": "141 滋阴学派（朱震亨与相火论）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 36,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/037.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/037.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--038",
+      "name": "142 元代农桑、木活字与行省制度学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 37,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/038.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/038.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--039",
+      "name": "143 元代多元正统、佛道辩论与三教并崇学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 38,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/039.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/039.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--040",
+      "name": "144 藏传佛教宁玛派学派（前弘期传统与大圆满）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 39,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/040.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/040.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--041",
+      "name": "145 藏传佛教噶当派与菩提道次第学派（阿底峡）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 40,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/041.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/041.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--042",
+      "name": "146 藏传佛教萨迦派学派（萨迦班智达、八思巴与道果教授）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 41,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/042.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/042.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--043",
+      "name": "147 藏传佛教噶举派学派（米拉日巴、大手印与活佛转世起源）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 42,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/043.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/043.docx"
+    },
+    {
+      "id": "eastern-wisdom--05-song-liao-jin-yuan--044",
+      "name": "148 藏传佛教格鲁派学派（宗喀巴与《菩提道次第广论》）",
+      "type": "file",
+      "parentId": "eastern-wisdom--05-song-liao-jin-yuan",
+      "order": 43,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/044.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/05-song-liao-jin-yuan/044.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--001",
+      "name": "199 从天下到万国与民族国家建构学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--002",
+      "name": "200 晚清经世学派（龚自珍、魏源、包世臣）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--003",
+      "name": "201 太平天国与拜上帝会学派（洪秀全、洪仁玕）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--004",
+      "name": "202 洋务自强学派（曾国藩、李鸿章、张之洞）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--005",
+      "name": "203 晚清早期改良派学派（王韬、马建忠、薛福成、郑观应）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--006",
+      "name": "204 晚清修律与法理派革新学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--007",
+      "name": "205 康有为今文经学与孔教大同派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--008",
+      "name": "206 谭嗣同仁学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--009",
+      "name": "207 梁启超新民学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--010",
+      "name": "208 严复天演与自由主义译论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--011",
+      "name": "209 清末立宪派与新政学派（张謇等）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--012",
+      "name": "210 革命派三民主义学派（孙中山与同盟会）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--013",
+      "name": "211 章太炎与国粹学派（含邓实、黄节）",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--08-wanqing--014",
+      "name": "212 林纾与近代文学翻译及新文体学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--08-wanqing",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/08-wanqing/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--001",
+      "name": "149 明初朱学与居敬躬行学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--002",
+      "name": "150 明代朝贡体系与郑和远航天下观",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--003",
+      "name": "151 陈白沙江门学派（陈献章心学先声）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--004",
+      "name": "152 湛若水甘泉学派（甘泉心学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--005",
+      "name": "153 王阳明心学学派（姚江学派）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--006",
+      "name": "154 浙中王门学派（钱德洪、王畿）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--007",
+      "name": "155 江右王门学派（邹守益、聂豹、罗洪先）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--008",
+      "name": "156 泰州学派（王艮至罗汝芳）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--009",
+      "name": "157 南中、楚中与北方王门学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--010",
+      "name": "158 明代气学学派（罗钦顺、王廷相、吴廷翰）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--011",
+      "name": "159 吕坤与晚明实政学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--012",
+      "name": "160 阳明用兵与明代军事心学",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--013",
+      "name": "161 戚继光与俞大猷练兵阵战学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--014",
+      "name": "162 海防要塞与火器兵学集成学派（郑若曾、茅元仪、赵士桢）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--015",
+      "name": "163 陆西星内丹东派学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--016",
+      "name": "164 东林学派（顾宪成、高攀龙与东林书院）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--017",
+      "name": "165 蕺山学派（刘宗周与慎独诚意之学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--018",
+      "name": "166 明代博物、本草与农政学派（李时珍、宋应星、徐光启）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--019",
+      "name": "167 明代温补医学学派（薛己、张介宾、赵献可）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--020",
+      "name": "168 晚明佛学学派（四大高僧与禅净教律融合）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--021",
+      "name": "169 林兆恩三一教学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--022",
+      "name": "170 罗清无为教学派（民间宗教与三教融合）",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--023",
+      "name": "171 明代经学古音与文献辨伪学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/023.docx"
+    },
+    {
+      "id": "eastern-wisdom--06-ming--024",
+      "name": "172 晚明西学历算与科技翻译学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--06-ming",
+      "order": 23,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/024.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/06-ming/024.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--001",
+      "name": "260 伤寒学派与经方医学（张仲景与后世注疏）",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--002",
+      "name": "261 《黄帝内经》与早期中医方技学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--003",
+      "name": "262 导引行气与食气葆精学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--004",
+      "name": "263 魏晋南北朝医学服食与肘后方学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--005",
+      "name": "264 唐宋茶道、食疗与饮膳食养学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--006",
+      "name": "265 李贽童心说与晚明异端学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--007",
+      "name": "266 中西医汇通与衷中参西学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--11-buyi--008",
+      "name": "267 晚清海防塞防与湘淮新军学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--11-buyi",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/11-buyi/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--001",
+      "name": "238 牟宗三道德形上学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--002",
+      "name": "239 唐君毅道德自我与心灵九境学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--003",
+      "name": "240 徐复观忧患意识与心的文化学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--004",
+      "name": "241 方东美生命哲学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--005",
+      "name": "242 杜维明儒家第三期发展与文明对话学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--006",
+      "name": "243 刘述先“理一分殊”现代阐释学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--007",
+      "name": "244 成中英本体诠释学学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--008",
+      "name": "245 蒙培元“情感理性”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--009",
+      "name": "246 陈来“仁学本体论”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--010",
+      "name": "247 黄玉顺“生活儒学”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--011",
+      "name": "248 蒋庆政治儒学派（含康晓光、姚中秋相关主张）",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--012",
+      "name": "249 郭齐勇文化学与民间儒学推广学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--013",
+      "name": "250 李泽厚“情本体”与历史本体论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--014",
+      "name": "251 汤一介“普遍和谐”与“中国解释学”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--015",
+      "name": "252 费孝通“文化自觉”与乡土社会理论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--016",
+      "name": "253 李学勤简帛学重建与“走出疑古”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--017",
+      "name": "254 裘锡圭文字学与古文字学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--018",
+      "name": "255 庞朴“帛书五行”考释与“一分为三”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--019",
+      "name": "256 多识仁波切现代格鲁义理与因明阐释学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--020",
+      "name": "257 中国哲学“合法性”与诠释框架讨论学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--021",
+      "name": "258 海外汉学与比较哲学阐释学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--10-dangdai--022",
+      "name": "259 赵汀阳“天下体系”与“共在论”学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--10-dangdai",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/10-dangdai/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--001",
+      "name": "082 天台宗学派（智顗、灌顶、湛然）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 0,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/001.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/001.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--002",
+      "name": "083 三论宗学派（吉藏与隋唐三论宗）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 1,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/002.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/002.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--003",
+      "name": "084 法相唯识宗（慈恩宗）学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 2,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/003.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/003.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--004",
+      "name": "085 华严宗学派（杜顺、智俨、法藏、澄观、宗密）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 3,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/004.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/004.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--005",
+      "name": "086 南宗禅与荷泽宗学派（慧能、神会）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 4,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/005.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/005.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--006",
+      "name": "087 禅宗五家宗风学派（沩仰、临济、曹洞、云门、法眼）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 5,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/006.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/006.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--007",
+      "name": "088 净土宗学派（昙鸾、道绰、善导）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 6,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/007.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/007.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--008",
+      "name": "089 南山律宗学派（道宣四分律学）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 7,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/008.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/008.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--009",
+      "name": "090 密宗学派（唐密：善无畏、金刚智、不空）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 8,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/009.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/009.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--010",
+      "name": "091 佛教因明学派（汉传因明与藏传因明共源）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 9,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/010.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/010.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--011",
+      "name": "092 道教重玄学学派（成玄英、李荣、王玄览、孟安排、杜光庭）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 10,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/011.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/011.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--012",
+      "name": "093 道教坐忘、炼养与医药学派（司马承祯、吴筠、孙思邈）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 11,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/012.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/012.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--013",
+      "name": "094 隋唐外丹与服气学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 12,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/013.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/013.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--014",
+      "name": "095 钟吕内丹学派（钟离权、吕洞宾）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 13,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/014.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/014.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--015",
+      "name": "096 隋唐易学、历数与阴阳学派（一行、李淳风、孔颖达易疏）",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 14,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/015.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/015.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--016",
+      "name": "097 王通与河汾学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 15,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/016.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/016.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--017",
+      "name": "098 官修经学与《五经正义》学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 16,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/017.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/017.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--018",
+      "name": "099 啖助、赵匡与陆淳《春秋》新学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 17,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/018.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/018.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--019",
+      "name": "100 韩愈道统与李翱复性学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 18,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/019.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/019.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--020",
+      "name": "101 柳宗元与刘禹锡天人学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 19,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/020.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/020.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--021",
+      "name": "102 唐律与礼法合流学派",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 20,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/021.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/021.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--022",
+      "name": "103 唐代三教论衡与佛道争锋",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 21,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/022.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/022.docx"
+    },
+    {
+      "id": "eastern-wisdom--04-suitang-wudai--023",
+      "name": "104 隋唐外来宗教与多元文明交流",
+      "type": "file",
+      "parentId": "eastern-wisdom--04-suitang-wudai",
+      "order": 22,
+      "path": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/023.json",
+      "download": "documents/eastern-wisdom/sixiangshi/xuepai-quanjie/04-suitang-wudai/023.docx"
     }
   ]
 }

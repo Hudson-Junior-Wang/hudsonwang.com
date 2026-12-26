@@ -153,7 +153,7 @@
   article p{margin:0 0 18px}
   article strong{color:var(--ink)}
   article ul,article ol{margin:0 0 18px;padding-left:26px}
-  article li{margin:6px 0}
+  article li{margin:6px 0} article ol li{margin:12px 0}
   article li::marker{color:var(--accent)}
   article blockquote{margin:0 0 30px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-soft);
     border-radius:0 10px 10px 0;color:var(--muted);font-size:16.5px;line-height:1.6;font-style:italic}
@@ -272,7 +272,7 @@ const qEl = document.getElementById("q");
 let items = [];
 let pinnedOpen = false;
 const expanded = {};
-const NEW_FOLDER = "introduction-to-sociology"; // 最新加入的课程，首页标 New
+const NEW_FOLDER = "eastern-wisdom"; // 最新加入的课程，首页标 New
 const HUES = ["#9a5b3f","#4f7a6b","#5b6fa6","#a0794a","#8a5a8c","#5f8a9a","#a35d5d","#6b7f4a","#7a6a5b","#4a6f8a","#9a6b7a"];
 document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -310,6 +310,9 @@ function fmtTime(ms) {
 const childrenOf = (pid) => items
   .filter(i => (i.parentId || null) === pid && !i.archived)
   .sort((a, b) => num(a.order) - num(b.order));
+function countFiles(pid) {
+  return childrenOf(pid).reduce((acc, k) => acc + (k.type === "folder" ? countFiles(k.id) : 1), 0);
+}
 // Shortcut order is global and separate from each folder's normal sibling order.
 function pinnedOf(list) {
   return list.map((item, index) => ({ item, index, rank:
@@ -392,7 +395,7 @@ function renderTree(filter) {
     node.appendChild(nm);
     if (item.type === "folder") {
       const c = document.createElement("span");
-      c.className = "cnt"; c.textContent = childrenOf(item.id).length;
+      c.className = "cnt"; c.textContent = countFiles(item.id);
       node.appendChild(c);
     }
     return node;
@@ -496,11 +499,11 @@ function renderHome() {
     '<button class="home-picker" type="button" data-open-menu>Browse all notes →</button></section>' +
     '<p class="sec-h">Courses</p><div class="cards">' +
     ordered.map((f) => {
-      const kids = childrenOf(f.id), first = kids[0];
+      const kids = childrenOf(f.id), first = kids[0], dc = countFiles(f.id);
       const hue = HUES[items.filter(i => !i.parentId).indexOf(f) % HUES.length];
       return '<a class="card" style="--hue:' + hue + '" href="#/' + esc(f.id) + '">' +
         (f.id === NEW_FOLDER ? '<span class="new">NEW</span>' : '') +
-        '<span class="k">' + kids.length + ' document' + (kids.length === 1 ? '' : 's') + '</span>' +
+        '<span class="k">' + dc + ' document' + (dc === 1 ? '' : 's') + '</span>' +
         '<span class="n">' + esc(f.name) + '</span>' +
         (first ? '<span class="x">' + esc(kids.slice(0, 3).map(k => k.name).join(' · ')) + '</span>' : '') +
         '</a>';
@@ -509,16 +512,48 @@ function renderHome() {
 }
 function renderFolder(f) {
   document.title = f.name + " · Hudson Wang";
-  setToc(null); pageEl.classList.remove("wide");
-  markActive();
   const kids = childrenOf(f.id);
-  pageEl.innerHTML = '<div class="fade"><p class="crumb"><a href="#/">← All courses</a></p>' +
-    '<p class="eyebrow">Course</p><h1 class="title">' + esc(f.name) + '</h1>' +
-    '<p class="meta"><span class="pill">' + kids.length + ' documents</span></p>' +
-    '<ol class="list">' + kids.map((k, n) =>
-      '<li><a href="#/' + esc(k.id) + '"><span class="no">' + String(n + 1).padStart(2, "0") + '</span>' +
-      '<span class="t">' + esc(String(k.name || "").replace(/^\d+\s+/, "")) + '</span><span class="ar">→</span></a></li>').join('') +
-    '</ol></div>';
+  const subfolders = kids.filter(k => k.type === "folder"), files = kids.filter(k => k.type !== "folder");
+  const totalDocs = countFiles(f.id);
+  setToc(null);
+  pageEl.classList.toggle("wide", subfolders.length > 0);
+  markActive();
+  const anc = [];
+  let pid = f.parentId;
+  while (pid) {
+    const p = items.find(i => i.id === pid);
+    if (!p) break;
+    anc.unshift(p); pid = p.parentId;
+  }
+  const crumb = '<p class="crumb"><a href="#/">' + (anc.length ? 'All courses' : '← All courses') + '</a>' +
+    anc.map(a => '<span>/</span><a href="#/' + esc(a.id) + '">' + esc(a.name) + '</a>').join('') +
+    (anc.length ? '<span>/</span><span>' + esc(f.name) + '</span>' : '') + '</p>';
+  const eyebrow = f.parentId && anc.length ? anc[anc.length - 1].name : "Course";
+  const meta = '<p class="meta"><span class="pill">' + totalDocs + ' documents</span>' +
+    (subfolders.length ? '<span class="pill">' + subfolders.length + ' sections</span>' : '') + '</p>';
+  const fileRow = (k, n) => {
+    const raw = String(k.name || ""), m = raw.match(/^(\d+)\s+(.+)$/);
+    const no = m ? m[1] : String(n + 1).padStart(2, "0"), label = m ? m[2] : raw;
+    return '<li><a href="#/' + esc(k.id) + '"><span class="no">' + esc(no) + '</span>' +
+      '<span class="t">' + esc(label) + '</span><span class="ar">→</span></a></li>';
+  };
+  const fileList = files.length ? '<ol class="list">' + files.map(fileRow).join('') + '</ol>' : '';
+  const sectionCards = subfolders.length ?
+    '<p class="sec-h">Sections</p><div class="cards">' + subfolders.map((k, n) => {
+      const kKids = childrenOf(k.id), dc = countFiles(k.id);
+      const hue = HUES[(items.filter(i => !i.parentId).indexOf(k) + n) % HUES.length] || HUES[n % HUES.length];
+      return '<a class="card" style="--hue:' + hue + '" href="#/' + esc(k.id) + '">' +
+        '<span class="k">' + dc + ' document' + (dc === 1 ? '' : 's') + '</span>' +
+        '<span class="n">' + esc(k.name) + '</span>' +
+        (kKids.length ? '<span class="x">' + esc(kKids.slice(0, 3).map(x => x.name).join(' · ')) + '</span>' : '') +
+        '</a>';
+    }).join('') + '</div>' : '';
+  pageEl.innerHTML = '<div class="fade">' + crumb +
+    '<p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="title">' + esc(f.name) + '</h1>' + meta +
+    (files.length && subfolders.length ? '<p class="sec-h">Overview</p>' : '') +
+    fileList +
+    (subfolders.length && files.length ? '<div style="margin-top:32px">' + sectionCards + '</div>' : sectionCards) +
+    '</div>';
   window.scrollTo(0, 0);
 }
 
@@ -544,7 +579,7 @@ async function renderDoc(id) {
     const words = (text.content.textContent || "").trim().split(/\s+/).length;
     const cjk = ((text.content.textContent || "").match(/[\u4e00-\u9fff]/g) || []).length;
     const minutes = Math.max(1, Math.round(words / 230 + cjk / 400));
-    const sibs = folder ? childrenOf(folder.id) : [];
+    const sibs = folder ? childrenOf(folder.id).filter(s => s.type === "file") : [];
     const at = sibs.findIndex(s => s.id === id);
     const prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
     document.title = name + " · Hudson Wang";
@@ -555,7 +590,7 @@ async function renderDoc(id) {
       '<p class="meta">' +
         '<span class="pill">' + minutes + ' min read</span>' +
         '<span>Updated ' + esc(fmtTime(doc.updatedAt || doc.syncedAt).slice(0, 10)) + '</span>' +
-        (doc.download ? '<a class="pill" href="' + esc(doc.download) + '" download>Download Word ↓</a>' : '') +
+        (doc.download ? '<a class="pill" href="' + esc(doc.download) + '" download="' + esc(name.replace(/[\\/:*?"<>|]/g, "-")) + '.docx">Download Word ↓</a>' : '') +
       '</p>' +
       '<article>' + content + '</article>' +
       ((prev || next) ? '<nav class="pager">' +
@@ -638,8 +673,16 @@ function route() {
   const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   if (!id) { renderHome(); onScroll(); return; }
   const hit = items.find(i => i.id === id);
-  if (hit && hit.type === "folder") { expanded[id] = true; renderTree(qEl.value); renderFolder(hit); onScroll(); return; }
-  if (hit && hit.parentId && !expanded[hit.parentId]) { expanded[hit.parentId] = true; renderTree(qEl.value); }
+  if (hit && hit.type === "folder") { expanded[id] = true; let pp = hit.parentId; while (pp) { expanded[pp] = true; const p = items.find(i => i.id === pp); pp = p ? p.parentId : null; } renderTree(qEl.value); renderFolder(hit); onScroll(); return; }
+  if (hit && hit.parentId) {
+    let changed = false, pid = hit.parentId;
+    while (pid) {
+      if (!expanded[pid]) { expanded[pid] = true; changed = true; }
+      const p = items.find(i => i.id === pid);
+      pid = p ? p.parentId : null;
+    }
+    if (changed) renderTree(qEl.value);
+  }
   renderDoc(id);
 }
 window.addEventListener("hashchange", route);
