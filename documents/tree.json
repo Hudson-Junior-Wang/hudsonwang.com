@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-26-course-placeholders",
-  "documentCount": 480,
+  "version": "2026-12-27-adhd-asd-notes-1798374291",
+  "documentCount": 512,
   "items": [
     {
       "id": "intro-to-psychology",
@@ -4545,6 +4545,308 @@
       "type": "folder",
       "parentId": null,
       "order": 15
+    },
+    {
+      "id": "adhd",
+      "name": "ADHD",
+      "type": "folder",
+      "parentId": null,
+      "order": 16
+    },
+    {
+      "id": "asd",
+      "name": "ASD",
+      "type": "folder",
+      "parentId": null,
+      "order": 17
+    },
+    {
+      "id": "adhd--01_rejection_sensitivity_and_the_four_rs",
+      "name": "01 Rejection Sensitivity and the Four Rs",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 0,
+      "path": "documents/adhd/01_Rejection_Sensitivity_and_the_Four_Rs.json",
+      "download": "documents/adhd/01_Rejection_Sensitivity_and_the_Four_Rs.docx"
+    },
+    {
+      "id": "adhd--02_stimulation_and_the_dopamine_menu",
+      "name": "02 Stimulation and the Dopamine Menu",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 1,
+      "path": "documents/adhd/02_Stimulation_and_the_Dopamine_Menu.json",
+      "download": "documents/adhd/02_Stimulation_and_the_Dopamine_Menu.docx"
+    },
+    {
+      "id": "adhd--03_motivation_bridge",
+      "name": "03 Motivation Bridge",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 2,
+      "path": "documents/adhd/03_Motivation_Bridge.json",
+      "download": "documents/adhd/03_Motivation_Bridge.docx"
+    },
+    {
+      "id": "adhd--04_the_wall_of_awful_part_1",
+      "name": "04 The Wall of Awful Part 1",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 3,
+      "path": "documents/adhd/04_The_Wall_of_Awful_Part_1.json",
+      "download": "documents/adhd/04_The_Wall_of_Awful_Part_1.docx"
+    },
+    {
+      "id": "adhd--05_modifying_the_wall_of_awful",
+      "name": "05 Modifying the Wall of Awful",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 4,
+      "path": "documents/adhd/05_Modifying_the_Wall_of_Awful.json",
+      "download": "documents/adhd/05_Modifying_the_Wall_of_Awful.docx"
+    },
+    {
+      "id": "adhd--06_dealing_with_clutter",
+      "name": "06 Dealing with Clutter",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 5,
+      "path": "documents/adhd/06_Dealing_with_Clutter.json",
+      "download": "documents/adhd/06_Dealing_with_Clutter.docx"
+    },
+    {
+      "id": "adhd--07_getting_out_the_door_on_time",
+      "name": "07 Getting Out the Door on Time",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 6,
+      "path": "documents/adhd/07_Getting_Out_the_Door_on_Time.json",
+      "download": "documents/adhd/07_Getting_Out_the_Door_on_Time.docx"
+    },
+    {
+      "id": "adhd--08_how_to_stop_losing_things",
+      "name": "08 How to Stop Losing Things",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 7,
+      "path": "documents/adhd/08_How_to_Stop_Losing_Things.json",
+      "download": "documents/adhd/08_How_to_Stop_Losing_Things.docx"
+    },
+    {
+      "id": "adhd--09_pomodoro_technique_for_adhd",
+      "name": "09 Pomodoro Technique for ADHD",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 8,
+      "path": "documents/adhd/09_Pomodoro_Technique_for_ADHD.json",
+      "download": "documents/adhd/09_Pomodoro_Technique_for_ADHD.docx"
+    },
+    {
+      "id": "adhd--10_prioritization_and_ibnus",
+      "name": "10 Prioritization and IBNUs",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 9,
+      "path": "documents/adhd/10_Prioritization_and_IBNUs.json",
+      "download": "documents/adhd/10_Prioritization_and_IBNUs.docx"
+    },
+    {
+      "id": "adhd--11_accountability_for_adhd_goals",
+      "name": "11 Accountability for ADHD Goals",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 10,
+      "path": "documents/adhd/11_Accountability_for_ADHD_Goals.json",
+      "download": "documents/adhd/11_Accountability_for_ADHD_Goals.docx"
+    },
+    {
+      "id": "adhd--12_making_life_doable_with_adhd",
+      "name": "12 Making Life DOABLE with ADHD",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 11,
+      "path": "documents/adhd/12_Making_Life_DOABLE_with_ADHD.json",
+      "download": "documents/adhd/12_Making_Life_DOABLE_with_ADHD.docx"
+    },
+    {
+      "id": "adhd--13_adhd_and_productivity",
+      "name": "13 ADHD and Productivity",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 12,
+      "path": "documents/adhd/13_ADHD_and_Productivity.json",
+      "download": "documents/adhd/13_ADHD_and_Productivity.docx"
+    },
+    {
+      "id": "adhd--14_willpower_and_reaching_goals_with_adhd",
+      "name": "14 Willpower and Reaching Goals with ADHD",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 13,
+      "path": "documents/adhd/14_Willpower_and_Reaching_Goals_with_ADHD.json",
+      "download": "documents/adhd/14_Willpower_and_Reaching_Goals_with_ADHD.docx"
+    },
+    {
+      "id": "adhd--15_five_lies_about_adhd_productivity",
+      "name": "15 Five Lies About ADHD Productivity",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 14,
+      "path": "documents/adhd/15_Five_Lies_About_ADHD_Productivity.json",
+      "download": "documents/adhd/15_Five_Lies_About_ADHD_Productivity.docx"
+    },
+    {
+      "id": "adhd--16_breaking_down_projects_and_goals",
+      "name": "16 Breaking Down Projects and Goals",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 15,
+      "path": "documents/adhd/16_Breaking_Down_Projects_and_Goals.json",
+      "download": "documents/adhd/16_Breaking_Down_Projects_and_Goals.docx"
+    },
+    {
+      "id": "adhd--17_making_planning_worth_the_time",
+      "name": "17 Making Planning Worth the Time",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 16,
+      "path": "documents/adhd/17_Making_Planning_Worth_the_Time.json",
+      "download": "documents/adhd/17_Making_Planning_Worth_the_Time.docx"
+    },
+    {
+      "id": "adhd--18_a_focus_system_for_adhd",
+      "name": "18 A Focus System for ADHD",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 17,
+      "path": "documents/adhd/18_A_Focus_System_for_ADHD.json",
+      "download": "documents/adhd/18_A_Focus_System_for_ADHD.docx"
+    },
+    {
+      "id": "adhd--19_cbt_for_adult_adhd_time_management_and_executive_function",
+      "name": "19 CBT for Adult ADHD Time Management and Executive Function",
+      "type": "file",
+      "parentId": "adhd",
+      "order": 18,
+      "path": "documents/adhd/19_CBT_for_Adult_ADHD_Time_Management_and_Executive_Function.json",
+      "download": "documents/adhd/19_CBT_for_Adult_ADHD_Time_Management_and_Executive_Function.docx"
+    },
+    {
+      "id": "asd--01_overview_of_autism_part_1",
+      "name": "01 Overview of Autism Part 1",
+      "type": "file",
+      "parentId": "asd",
+      "order": 0,
+      "path": "documents/asd/01_Overview_of_Autism_Part_1.json",
+      "download": "documents/asd/01_Overview_of_Autism_Part_1.docx"
+    },
+    {
+      "id": "asd--02_overview_of_autism_part_2",
+      "name": "02 Overview of Autism Part 2",
+      "type": "file",
+      "parentId": "asd",
+      "order": 1,
+      "path": "documents/asd/02_Overview_of_Autism_Part_2.json",
+      "download": "documents/asd/02_Overview_of_Autism_Part_2.docx"
+    },
+    {
+      "id": "asd--03_autism_assessment",
+      "name": "03 Autism Assessment",
+      "type": "file",
+      "parentId": "asd",
+      "order": 2,
+      "path": "documents/asd/03_Autism_Assessment.json",
+      "download": "documents/asd/03_Autism_Assessment.docx"
+    },
+    {
+      "id": "asd--04_treatment_program_overview",
+      "name": "04 Treatment Program Overview",
+      "type": "file",
+      "parentId": "asd",
+      "order": 3,
+      "path": "documents/asd/04_Treatment_Program_Overview.json",
+      "download": "documents/asd/04_Treatment_Program_Overview.docx"
+    },
+    {
+      "id": "asd--05_social_brain_in_autism",
+      "name": "05 Social Brain in Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 4,
+      "path": "documents/asd/05_Social_Brain_in_Autism.json",
+      "download": "documents/asd/05_Social_Brain_in_Autism.docx"
+    },
+    {
+      "id": "asd--06_autism_in_infants_and_young_children",
+      "name": "06 Autism in Infants and Young Children",
+      "type": "file",
+      "parentId": "asd",
+      "order": 5,
+      "path": "documents/asd/06_Autism_in_Infants_and_Young_Children.json",
+      "download": "documents/asd/06_Autism_in_Infants_and_Young_Children.docx"
+    },
+    {
+      "id": "asd--07_eeg_studies_of_social_perception",
+      "name": "07 EEG Studies of Social Perception",
+      "type": "file",
+      "parentId": "asd",
+      "order": 6,
+      "path": "documents/asd/07_EEG_Studies_of_Social_Perception.json",
+      "download": "documents/asd/07_EEG_Studies_of_Social_Perception.docx"
+    },
+    {
+      "id": "asd--08_neuroimaging_in_autism",
+      "name": "08 Neuroimaging in Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 7,
+      "path": "documents/asd/08_Neuroimaging_in_Autism.json",
+      "download": "documents/asd/08_Neuroimaging_in_Autism.docx"
+    },
+    {
+      "id": "asd--09_behavioral_treatments_in_autism",
+      "name": "09 Behavioral Treatments in Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 8,
+      "path": "documents/asd/09_Behavioral_Treatments_in_Autism.json",
+      "download": "documents/asd/09_Behavioral_Treatments_in_Autism.docx"
+    },
+    {
+      "id": "asd--10_parental_perspectives_and_family_support",
+      "name": "10 Parental Perspectives and Family Support",
+      "type": "file",
+      "parentId": "asd",
+      "order": 9,
+      "path": "documents/asd/10_Parental_Perspectives_and_Family_Support.json",
+      "download": "documents/asd/10_Parental_Perspectives_and_Family_Support.docx"
+    },
+    {
+      "id": "asd--11_communication_in_autism",
+      "name": "11 Communication in Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 10,
+      "path": "documents/asd/11_Communication_in_Autism.json",
+      "download": "documents/asd/11_Communication_in_Autism.docx"
+    },
+    {
+      "id": "asd--12_genetics_of_autism",
+      "name": "12 Genetics of Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 11,
+      "path": "documents/asd/12_Genetics_of_Autism.json",
+      "download": "documents/asd/12_Genetics_of_Autism.docx"
+    },
+    {
+      "id": "asd--13_psychopharmacology_in_autism",
+      "name": "13 Psychopharmacology in Autism",
+      "type": "file",
+      "parentId": "asd",
+      "order": 12,
+      "path": "documents/asd/13_Psychopharmacology_in_Autism.json",
+      "download": "documents/asd/13_Psychopharmacology_in_Autism.docx"
     }
   ]
 }
