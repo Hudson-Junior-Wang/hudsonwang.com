@@ -34,7 +34,8 @@ GENERIC_TOPICS = {
 
 
 def strip_tags(s: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", s or "")
+    # Match browser textContent: drop tags without inserting extra spaces around punctuation.
+    text = re.sub(r"<[^>]+>", "", s or "")
     text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -178,21 +179,30 @@ def expand_colon_overview(lead: str, paragraphs: list[str], lead_index: int) -> 
     return text.rstrip(":").rstrip() + " — " + "; ".join(extras) + "."
 
 
+OVERVIEW_HEADING = re.compile(
+    r"<h3\b[^>]*>\s*(?:<strong>)?\s*(?:Overview|Overall Summary|本节导读|总体概览|概述)\s*(?:</strong>)?\s*</h3>",
+    flags=re.I | re.S,
+)
+NEXT_HEADING = re.compile(r"<h[1-6]\b", flags=re.I)
+FIRST_P = re.compile(r"<p\b[^>]*>(.*?)</p>", flags=re.I | re.S)
+
+
 def first_overview_paragraph(content: str) -> str:
-    paragraphs = paragraph_texts(content)
-    m = re.search(
-        r"<h3\b[^>]*>\s*(?:<strong>)?\s*(?:Overview|Overall Summary|本节导读|总体概览|概述)\s*(?:</strong>)?\s*</h3>\s*"
-        r"(?:<p\b[^>]*>)(.*?)(?:</p>)",
-        content or "",
-        flags=re.I | re.S,
-    )
-    if m:
-        lead = strip_tags(m.group(1))
-        # Find this paragraph among body paragraphs for list expansion.
+    """Use the first usable paragraph under an overview heading; skip intervening blocks."""
+    body = content or ""
+    paragraphs = paragraph_texts(body)
+    for m in OVERVIEW_HEADING.finditer(body):
+        rest = body[m.end() :]
+        next_heading = NEXT_HEADING.search(rest)
+        window = rest[: next_heading.start()] if next_heading else rest
+        pm = FIRST_P.search(window)
+        if not pm:
+            continue
+        lead = strip_tags(pm.group(1))
+        if not lead:
+            continue
         lead_index = next((i for i, p in enumerate(paragraphs) if p == lead), -1)
-        if lead_index >= 0:
-            return expand_colon_overview(lead, paragraphs, lead_index)
-        return lead.rstrip(":")
+        return expand_colon_overview(lead, paragraphs, lead_index)
 
     for i, text in enumerate(paragraphs):
         if is_weak_paragraph(text):

@@ -475,13 +475,16 @@ function isWeakParagraph(text) {
 
 function expandColonOverview(lead, paragraphs, leadIndex) {
   let text = String(lead || "").trim();
-  if (!text.endsWith(":")) return text;
+  if (!text.endsWith(":") || leadIndex < 0) {
+    return text.endsWith(":") ? text.replace(/:+$/, "") : text;
+  }
   const extras = [];
   for (let i = leadIndex + 1; i < Math.min(paragraphs.length, leadIndex + 8); i++) {
-    let item = paragraphs[i].trim().replace(/^[•·\u2013\u2014\t \-]+/, "").trim();
+    const raw = paragraphs[i].trim();
+    let item = raw.replace(/^[•·\u2013\u2014\t \-]+/, "").trim();
     if (!item) continue;
     if (item.length > 120 && extras.length) break;
-    if (isWeakParagraph(item) && item.length < 40) continue;
+    if (isWeakParagraph(item) && !/^[•·]/.test(raw)) continue;
     extras.push(item.replace(/\.+$/, ""));
     if (extras.join("; ").length > 110) break;
   }
@@ -498,14 +501,17 @@ function firstOverviewParagraph(contentRoot) {
     const label = (h.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
     if (!/^(overview|overall summary|本节导读|总体概览|概述)$/.test(label)) continue;
     let n = h.nextElementSibling;
-    while (n && n.tagName !== "P") n = n.nextElementSibling;
-    if (n) {
-      const text = (n.textContent || "").replace(/\s+/g, " ").trim();
-      if (text) {
-        const leadIndex = paragraphs.indexOf(text);
-        return expandColonOverview(text, paragraphs, leadIndex >= 0 ? leadIndex : -1);
+    let found = "";
+    while (n && !/^H[1-6]$/.test(n.tagName)) {
+      if (n.tagName === "P") {
+        found = (n.textContent || "").replace(/\s+/g, " ").trim();
+        if (found) break;
       }
+      n = n.nextElementSibling;
     }
+    if (!found) continue;
+    const leadIndex = paragraphs.indexOf(found);
+    return expandColonOverview(found, paragraphs, leadIndex >= 0 ? leadIndex : -1);
   }
   for (let i = 0; i < paragraphs.length; i++) {
     if (isWeakParagraph(paragraphs[i])) continue;
