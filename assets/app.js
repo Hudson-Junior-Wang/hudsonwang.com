@@ -377,12 +377,184 @@ function setToc(list) {
   tocEl.innerHTML = "";
 }
 
-function plainDescription(html, fallback) {
-  const t = document.createElement("template");
-  t.innerHTML = String(html || "");
-  const text = (t.content.textContent || "").replace(/\s+/g, " ").trim();
-  if (!text) return fallback;
-  return text.length > 160 ? text.slice(0, 157) + "…" : text;
+const GENERIC_TOPICS = new Set([
+  "overview", "overall summary", "key concepts", "frameworks and formulas",
+  "worked examples", "section 1", "summary", "contents", "introduction",
+  "no new content",
+  "一句话定位与时代问题", "总体概览", "本节导读"
+]);
+
+function normalizeKey(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[^\w\u4e00-\u9fff]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function similarText(a, b) {
+  let na = normalizeKey(a), nb = normalizeKey(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  na = na.replace(/^(?:lecture|week|第)?\s*\d+\s*/, "");
+  nb = nb.replace(/^(?:lecture|week|第)?\s*\d+\s*/, "");
+  return !!(na && nb && (na === nb || na.includes(nb) || nb.includes(na)));
+}
+
+function looksLikeLabel(left) {
+  const t = String(left || "").trim();
+  return /^(?:lecture|week)\s*\d+\b/i.test(t) ||
+    /^[A-Z]{2,}\d{4}\s+Week\s+\d+/i.test(t) ||
+    /^\d+\s*[-–—:]/.test(t);
+}
+
+function isGenericTopic(topic) {
+  const t = String(topic || "").trim();
+  if (!t) return true;
+  if (GENERIC_TOPICS.has(normalizeKey(t))) return true;
+  if (/^\d+\.\s+/.test(t)) return true;
+  if (/^[一二三四五六七八九十]+[、.]/.test(t)) return true;
+  if (/^[①②③④⑤]/.test(t)) return true;
+  return false;
+}
+
+function shortTopic(topic, limit) {
+  const max = limit || 72;
+  let t = String(topic || "").trim();
+  for (const sep of [": ", "：", " — ", " – "]) {
+    if (t.includes(sep)) {
+      const head = t.split(sep)[0].trim();
+      if (head.length >= 3 && head.length <= max) return head;
+    }
+  }
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1).replace(/\s+\S*$/, "");
+  return (cut || t.slice(0, max - 1)).replace(/[ ,;:\-]+$/, "") + "…";
+}
+
+function firstHeadingText(root, tag) {
+  const el = root.querySelector(tag);
+  return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : "";
+}
+
+function extractTopic(name, contentRoot) {
+  let h2 = firstHeadingText(contentRoot, "h2");
+  if (!h2) return null;
+  h2 = h2.replace(/\s*[（(][^）)]+[）)]\s*$/, "").trim() || h2;
+  for (const sep of [" - ", " — ", " – ", " · "]) {
+    if (!h2.includes(sep)) continue;
+    const idx = h2.indexOf(sep);
+    const left = h2.slice(0, idx).trim();
+    let right = h2.slice(idx + sep.length).trim()
+      .replace(/\s*[（(][^）)]+[）)]\s*$/, "").trim();
+    if (!right || isGenericTopic(right) || similarText(right, name)) continue;
+    if (similarText(left, name) || looksLikeLabel(left)) return right;
+  }
+  if (/^[A-Z]{2,}\d{4}\s+Week\s+\d+/i.test(name || "")) {
+    if (h2 && !similarText(h2, name) && !isGenericTopic(h2) && !looksLikeLabel(h2)) return h2;
+  }
+  return null;
+}
+
+function clipDescription(text, limit) {
+  const max = limit || 160;
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1).replace(/\s+\S*$/, "");
+  return (cut || t.slice(0, max - 1)).replace(/[ ,;:\-]+$/, "") + "…";
+}
+
+function hasCjk(text) {
+  return /[\u4e00-\u9fff]/.test(String(text || ""));
+}
+
+function isCatalogParagraph(text) {
+  return /^(时期与归类|书库对应学说组|原表时段)\s*[:：]/.test(String(text || "").trim());
+}
+
+function isWeakParagraph(text) {
+  const t = String(text || "").trim();
+  if (hasCjk(t)) {
+    if (t.length < 16) return true;
+  } else if (t.length < 40) {
+    return true;
+  }
+  const low = t.toLowerCase();
+  if (/^(source:|source：|video:|transcript:|updated )/.test(low)) return true;
+  if (/^no new content( this week)?\.?$/.test(low)) return true;
+  return false;
+}
+
+function expandColonOverview(lead, paragraphs, leadIndex) {
+  let text = String(lead || "").trim();
+  if (!text.endsWith(":") || leadIndex < 0) {
+    return text.endsWith(":") ? text.replace(/:+$/, "") : text;
+  }
+  const extras = [];
+  for (let i = leadIndex + 1; i < Math.min(paragraphs.length, leadIndex + 8); i++) {
+    const raw = paragraphs[i].trim();
+    let item = raw.replace(/^[•·\u2013\u2014\t \-]+/, "").trim();
+    if (!item) continue;
+    if (item.length > 120 && extras.length) break;
+    if (isWeakParagraph(item) && !/^[•·]/.test(raw)) continue;
+    extras.push(item.replace(/\.+$/, ""));
+    if (extras.join("; ").length > 110) break;
+  }
+  if (!extras.length) return text.replace(/:+$/, "");
+  return text.replace(/:+$/, "").trim() + " — " + extras.join("; ") + ".";
+}
+
+function firstOverviewParagraph(contentRoot) {
+  const paragraphs = [...contentRoot.querySelectorAll("p")].map(p =>
+    (p.textContent || "").replace(/\s+/g, " ").trim()
+  );
+  const heads = [...contentRoot.querySelectorAll("h3")];
+  for (const h of heads) {
+    const label = (h.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (!/^(overview|overall summary|本节导读|总体概览|概述)$/.test(label)) continue;
+    let n = h.nextElementSibling;
+    let found = "";
+    while (n && !/^H[1-6]$/.test(n.tagName)) {
+      if (n.tagName === "P") {
+        found = (n.textContent || "").replace(/\s+/g, " ").trim();
+        if (found) break;
+      }
+      n = n.nextElementSibling;
+    }
+    if (!found) continue;
+    const leadIndex = paragraphs.indexOf(found);
+    return expandColonOverview(found, paragraphs, leadIndex >= 0 ? leadIndex : -1);
+  }
+  const usable = [];
+  for (let i = 0; i < paragraphs.length; i++) {
+    if (!isWeakParagraph(paragraphs[i])) usable.push([i, paragraphs[i]]);
+  }
+  const prose = usable.filter(entry => !isCatalogParagraph(entry[1]));
+  const chosen = prose.length ? prose : usable;
+  if (chosen.length) return expandColonOverview(chosen[0][1], paragraphs, chosen[0][0]);
+  return "";
+}
+
+function describeNote(name, topic, contentRoot) {
+  let overview = firstOverviewParagraph(contentRoot);
+  for (const prefix of [name, topic, topic ? shortTopic(topic) : null].filter(Boolean)) {
+    if (overview.toLowerCase().startsWith(String(prefix).toLowerCase())) {
+      overview = overview.slice(prefix.length).replace(/^[\s:\-·—–|]+/, "");
+    }
+  }
+  overview = overview.replace(/^[•\s]+/, "").trim();
+  if (overview && !isWeakParagraph(overview)) {
+    if (topic && !/^(this |these |study |notes |a |an |the )/i.test(overview)) {
+      return clipDescription("Notes on " + shortTopic(topic, 60) + ": " + overview);
+    }
+    return clipDescription(overview);
+  }
+  if (topic) return clipDescription("Study notes on " + topic + ".");
+  return clipDescription("Study notes: " + name + ".");
+}
+
+function pageTitleFor(name, topic) {
+  return topic ? (name + " · " + shortTopic(topic) + " · Hudson Wang") : (name + " · Hudson Wang");
 }
 
 function renderHome() {
@@ -513,6 +685,7 @@ async function renderDoc(id) {
     const content = sanitize(doc.content);
     const text = document.createElement("template");
     text.innerHTML = content;
+    const topic = extractTopic(name, text.content);
     const words = (text.content.textContent || "").trim().split(/\s+/).length;
     const cjk = ((text.content.textContent || "").match(/[\u4e00-\u9fff]/g) || []).length;
     const minutes = Math.max(1, Math.round(words / 230 + cjk / 400));
@@ -520,8 +693,8 @@ async function renderDoc(id) {
     const at = sibs.findIndex(s => s.id === id);
     const prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
     setMeta({
-      title: name + " · Hudson Wang",
-      description: plainDescription(content, (folder ? folder.name + ": " : "") + name),
+      title: pageTitleFor(name, topic),
+      description: describeNote(name, topic, text.content),
       path: routePath(id),
       type: "article"
     });
@@ -529,6 +702,7 @@ async function renderDoc(id) {
       '<p class="crumb">' + back + '</p>' +
       (folder ? '<p class="eyebrow">' + esc(folder.name) + (at >= 0 ? ' · ' + (at + 1) + ' / ' + sibs.length : '') + '</p>' : '') +
       '<h1 class="title">' + esc(name) + '</h1>' +
+      (topic ? '<p class="lead subtitle">' + esc(topic) + '</p>' : '') +
       '<p class="meta">' +
         '<span class="pill">' + minutes + ' min read</span>' +
         '<span>Updated ' + esc(fmtTime(doc.updatedAt || doc.syncedAt).slice(0, 10)) + '</span>' +
