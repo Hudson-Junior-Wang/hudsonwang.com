@@ -143,9 +143,21 @@ def paragraph_texts(content: str) -> list[str]:
     return [strip_tags(m.group(1)) for m in re.finditer(r"<p\b[^>]*>(.*?)</p>", content or "", flags=re.I | re.S)]
 
 
+def has_cjk(text: str) -> bool:
+    return bool(re.search(r"[\u4e00-\u9fff]", text or ""))
+
+
+def is_catalog_paragraph(text: str) -> bool:
+    return bool(re.match(r"^(时期与归类|书库对应学说组|原表时段)\s*[:：]", (text or "").strip()))
+
+
 def is_weak_paragraph(text: str) -> bool:
     t = (text or "").strip()
-    if len(t) < 40:
+    # CJK summaries can be shorter than English ones and still be useful search text.
+    if has_cjk(t):
+        if len(t) < 16:
+            return True
+    elif len(t) < 40:
         return True
     low = t.lower()
     if low.startswith(("source:", "source：", "video:", "transcript:", "updated ")):
@@ -204,9 +216,11 @@ def first_overview_paragraph(content: str) -> str:
         lead_index = next((i for i, p in enumerate(paragraphs) if p == lead), -1)
         return expand_colon_overview(lead, paragraphs, lead_index)
 
-    for i, text in enumerate(paragraphs):
-        if is_weak_paragraph(text):
-            continue
+    usable = [(i, text) for i, text in enumerate(paragraphs) if not is_weak_paragraph(text)]
+    prose = [(i, text) for i, text in usable if not is_catalog_paragraph(text)]
+    chosen = prose or usable
+    if chosen:
+        i, text = chosen[0]
         return expand_colon_overview(text, paragraphs, i)
     return ""
 
@@ -230,7 +244,7 @@ def describe_note(name: str, topic: str | None, content: str) -> str:
             overview = overview[len(prefix) :].lstrip(" -:·—–|")
     overview = overview.strip(" •\t")
 
-    if overview and len(overview) >= 40:
+    if overview and not is_weak_paragraph(overview):
         # Light framing when the overview is a fragment.
         if topic and not overview.lower().startswith(("this ", "these ", "study ", "notes ", "a ", "an ", "the ")):
             framed = f"Notes on {short_topic(topic, 60)}: {overview}"

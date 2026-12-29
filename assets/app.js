@@ -464,9 +464,21 @@ function clipDescription(text, limit) {
   return (cut || t.slice(0, max - 1)).replace(/[ ,;:\-]+$/, "") + "…";
 }
 
+function hasCjk(text) {
+  return /[\u4e00-\u9fff]/.test(String(text || ""));
+}
+
+function isCatalogParagraph(text) {
+  return /^(时期与归类|书库对应学说组|原表时段)\s*[:：]/.test(String(text || "").trim());
+}
+
 function isWeakParagraph(text) {
   const t = String(text || "").trim();
-  if (t.length < 40) return true;
+  if (hasCjk(t)) {
+    if (t.length < 16) return true;
+  } else if (t.length < 40) {
+    return true;
+  }
   const low = t.toLowerCase();
   if (/^(source:|source：|video:|transcript:|updated )/.test(low)) return true;
   if (/^no new content( this week)?\.?$/.test(low)) return true;
@@ -513,10 +525,13 @@ function firstOverviewParagraph(contentRoot) {
     const leadIndex = paragraphs.indexOf(found);
     return expandColonOverview(found, paragraphs, leadIndex >= 0 ? leadIndex : -1);
   }
+  const usable = [];
   for (let i = 0; i < paragraphs.length; i++) {
-    if (isWeakParagraph(paragraphs[i])) continue;
-    return expandColonOverview(paragraphs[i], paragraphs, i);
+    if (!isWeakParagraph(paragraphs[i])) usable.push([i, paragraphs[i]]);
   }
+  const prose = usable.filter(entry => !isCatalogParagraph(entry[1]));
+  const chosen = prose.length ? prose : usable;
+  if (chosen.length) return expandColonOverview(chosen[0][1], paragraphs, chosen[0][0]);
   return "";
 }
 
@@ -528,7 +543,7 @@ function describeNote(name, topic, contentRoot) {
     }
   }
   overview = overview.replace(/^[•\s]+/, "").trim();
-  if (overview && overview.length >= 40) {
+  if (overview && !isWeakParagraph(overview)) {
     if (topic && !/^(this |these |study |notes |a |an |the )/i.test(overview)) {
       return clipDescription("Notes on " + shortTopic(topic, 60) + ": " + overview);
     }
