@@ -15,6 +15,23 @@ TREE = ROOT / "documents" / "tree.json"
 OUT_N = ROOT / "n"
 SHELL = (ROOT / "index.html").read_text(encoding="utf-8")
 
+# Section headings that are structure, not a note topic.
+GENERIC_TOPICS = {
+    "overview",
+    "overall summary",
+    "key concepts",
+    "frameworks and formulas",
+    "worked examples",
+    "section 1",
+    "summary",
+    "contents",
+    "introduction",
+    "no new content",
+    "一句话定位与时代问题",
+    "总体概览",
+    "本节导读",
+}
+
 
 def strip_tags(s: str) -> str:
     text = re.sub(r"<[^>]+>", " ", s or "")
@@ -22,10 +39,203 @@ def strip_tags(s: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def describe(text: str, fallback: str) -> str:
+def first_heading(content: str, tag: str) -> str:
+    m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", content or "", flags=re.I | re.S)
+    return strip_tags(m.group(1)) if m else ""
+
+
+def normalize_key(s: str) -> str:
+    s = html.unescape(s or "").casefold()
+    s = re.sub(r"[^\w\u4e00-\u9fff]+", " ", s, flags=re.U)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def similar_text(a: str, b: str) -> bool:
+    na, nb = normalize_key(a), normalize_key(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    # Ignore leading lecture/week numbers when comparing.
+    na2 = re.sub(r"^(?:lecture|week|第)?\s*\d+\s*", "", na)
+    nb2 = re.sub(r"^(?:lecture|week|第)?\s*\d+\s*", "", nb)
+    if na2 and nb2 and (na2 == nb2 or na2 in nb2 or nb2 in na2):
+        return True
+    return False
+
+
+def looks_like_label(left: str) -> bool:
+    left = left.strip()
+    if re.match(r"^(?:lecture|week)\s*\d+\b", left, re.I):
+        return True
+    if re.match(r"^[A-Z]{2,}\d{4}\s+Week\s+\d+", left, re.I):
+        return True
+    if re.match(r"^\d+\s*[-–—:]", left):
+        return True
+    return False
+
+
+def is_generic_topic(topic: str) -> bool:
+    t = topic.strip()
+    if not t:
+        return True
+    key = normalize_key(t)
+    if key in GENERIC_TOPICS:
+        return True
+    # Numbered content sections like "1. Foo" or "一、…" are usually chapter parts, not note topics.
+    if re.match(r"^\d+\.\s+", t):
+        return True
+    if re.match(r"^[一二三四五六七八九十]+[、.]", t):
+        return True
+    if t.startswith(("①", "②", "③", "④", "⑤")):
+        return True
+    return False
+
+
+def short_topic(topic: str, limit: int = 72) -> str:
+    """Prefer the phrase before a colon for compact page titles."""
+    t = topic.strip()
+    for sep in (": ", "：", " — ", " – "):
+        if sep in t:
+            head = t.split(sep, 1)[0].strip()
+            if 3 <= len(head) <= limit:
+                return head
+    if len(t) <= limit:
+        return t
+    cut = t[: limit - 1].rsplit(" ", 1)[0]
+    return (cut or t[: limit - 1]).rstrip(" ,;:-") + "…"
+
+
+def extract_topic(name: str, content: str) -> str | None:
+    """Pull a human topic from the note body. Never invent; leave None if unclear."""
+    h2 = first_heading(content, "h2")
+    if not h2:
+        return None
+
+    # Strip a trailing bilingual duplicate: Topic（Topic） or Topic (Topic)
+    h2_clean = re.sub(r"\s*[（(][^）)]+[）)]\s*$", "", h2).strip() or h2
+
+    for sep in (" - ", " — ", " – ", " · "):
+        if sep not in h2_clean:
+            continue
+        left, right = h2_clean.split(sep, 1)
+        right = re.sub(r"\s*[（(][^）)]+[）)]\s*$", "", right).strip()
+        if not right or is_generic_topic(right) or similar_text(right, name):
+            continue
+        if similar_text(left, name) or looks_like_label(left):
+            return right
+
+    # If the whole H2 is a distinct topic label (rare), accept only when the note
+    # title is a course/week code that people do not search for.
+    if re.match(r"^[A-Z]{2,}\d{4}\s+Week\s+\d+", name or "", re.I):
+        if (
+            h2_clean
+            and not similar_text(h2_clean, name)
+            and not is_generic_topic(h2_clean)
+            and not looks_like_label(h2_clean)
+        ):
+            return h2_clean
+    return None
+
+
+def paragraph_texts(content: str) -> list[str]:
+    return [strip_tags(m.group(1)) for m in re.finditer(r"<p\b[^>]*>(.*?)</p>", content or "", flags=re.I | re.S)]
+
+
+def is_weak_paragraph(text: str) -> bool:
+    t = (text or "").strip()
+    if len(t) < 40:
+        return True
+    low = t.lower()
+    if low.startswith(("source:", "source：", "video:", "transcript:", "updated ")):
+        return True
+    if low in {"no new content this week.", "no new content this week", "no new content."}:
+        return True
+    return False
+
+
+def expand_colon_overview(lead: str, paragraphs: list[str], lead_index: int) -> str:
+    """If overview ends with ':', append a few following bullet points for search text."""
+    text = lead.rstrip()
+    if not text.endswith(":") or lead_index < 0:
+        return text.rstrip(":") if text.endswith(":") else text
+    extras: list[str] = []
+    for p in paragraphs[lead_index + 1 : lead_index + 8]:
+        raw = p.strip()
+        item = raw.lstrip("•·\u2013\u2014\t -").strip()
+        if not item:
+            continue
+        # Keep list-like short lines; stop on a long prose paragraph after the list.
+        if len(item) > 120 and extras:
+            break
+        if is_weak_paragraph(item) and not raw.lstrip().startswith(("•", "·")):
+            continue
+        extras.append(item.rstrip("."))
+        if len("; ".join(extras)) > 110:
+            break
+    if not extras:
+        return text.rstrip(":")
+    return text.rstrip(":").rstrip() + " — " + "; ".join(extras) + "."
+
+
+def first_overview_paragraph(content: str) -> str:
+    paragraphs = paragraph_texts(content)
+    m = re.search(
+        r"<h3\b[^>]*>\s*(?:<strong>)?\s*(?:Overview|Overall Summary|本节导读|总体概览|概述)\s*(?:</strong>)?\s*</h3>\s*"
+        r"(?:<p\b[^>]*>)(.*?)(?:</p>)",
+        content or "",
+        flags=re.I | re.S,
+    )
+    if m:
+        lead = strip_tags(m.group(1))
+        # Find this paragraph among body paragraphs for list expansion.
+        lead_index = next((i for i, p in enumerate(paragraphs) if p == lead), -1)
+        if lead_index >= 0:
+            return expand_colon_overview(lead, paragraphs, lead_index)
+        return lead.rstrip(":")
+
+    for i, text in enumerate(paragraphs):
+        if is_weak_paragraph(text):
+            continue
+        return expand_colon_overview(text, paragraphs, i)
+    return ""
+
+
+def clip_description(text: str, limit: int = 160) -> str:
+    text = re.sub(r"\s+", " ", text or "").strip()
     if not text:
-        return fallback
-    return text[:157] + "…" if len(text) > 160 else text
+        return ""
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0]
+    return (cut or text[: limit - 1]).rstrip(" ,;:-") + "…"
+
+
+def describe_note(name: str, topic: str | None, content: str) -> str:
+    """Plain-language meta/OG description from the note itself, not a title echo."""
+    overview = first_overview_paragraph(content)
+    # Drop a leading repeat of the title / topic if the overview starts with it.
+    for prefix in filter(None, [name, topic, short_topic(topic) if topic else None]):
+        if overview.lower().startswith(prefix.lower()):
+            overview = overview[len(prefix) :].lstrip(" -:·—–|")
+    overview = overview.strip(" •\t")
+
+    if overview and len(overview) >= 40:
+        # Light framing when the overview is a fragment.
+        if topic and not overview.lower().startswith(("this ", "these ", "study ", "notes ", "a ", "an ", "the ")):
+            framed = f"Notes on {short_topic(topic, 60)}: {overview}"
+            return clip_description(framed)
+        return clip_description(overview)
+
+    if topic:
+        return clip_description(f"Study notes on {topic}.")
+    return clip_description(f"Study notes: {name}.")
+
+
+def page_title(name: str, topic: str | None) -> str:
+    if topic:
+        return f"{name} · {short_topic(topic)} · Hudson Wang"
+    return f"{name} · Hudson Wang"
 
 
 def count_files(items: list[dict], pid) -> int:
@@ -53,14 +263,19 @@ def page_html(*, title: str, description: str, canonical: str, og_type: str, bod
     """Build a static page from the SPA shell with prerendered main content for crawlers."""
     out = SHELL
     # Drop root canonical/og so we inject page-specific ones; keep other head tags.
-    out = re.sub(r'<title>.*?</title>', f"<title>{html.escape(title)}</title>", out, count=1, flags=re.S)
+    out = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", out, count=1, flags=re.S)
     out = re.sub(
         r'<meta name="description" content="[^"]*">',
         f'<meta name="description" content="{html.escape(description, quote=True)}">',
         out,
         count=1,
     )
-    out = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">', out, count=1)
+    out = re.sub(
+        r'<link rel="canonical" href="[^"]*">',
+        f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">',
+        out,
+        count=1,
+    )
     replacements = {
         "og:title": title,
         "og:description": description,
@@ -81,7 +296,10 @@ def page_html(*, title: str, description: str, canonical: str, og_type: str, bod
         1,
     )
     boot = f'<script>window.__HO_BOOT__={json.dumps(boot_id)};</script>\n'
-    out = out.replace('<script src="/assets/app.js" defer></script>', boot + '<script src="/assets/app.js" defer></script>')
+    out = out.replace(
+        '<script src="/assets/app.js" defer></script>',
+        boot + '<script src="/assets/app.js" defer></script>',
+    )
     return out
 
 
@@ -91,16 +309,16 @@ def folder_body(item: dict, items: list[dict]) -> str:
     subs = [k for k in kids if k.get("type") == "folder"]
     total = count_files(items, item["id"])
     parts = [
-        f'<p class="crumb"><a href="/">← All courses</a></p>',
-        f'<p class="eyebrow">Course</p>',
+        '<p class="crumb"><a href="/">← All courses</a></p>',
+        '<p class="eyebrow">Course</p>',
         f'<h1 class="title">{html.escape(item.get("name") or "Course")}</h1>',
         f'<p class="meta"><span class="pill">{total} documents</span></p>',
     ]
     if files:
-        parts.append("<ol class=\"list\">")
+        parts.append('<ol class="list">')
         for n, k in enumerate(files):
             parts.append(
-                f'<li><a href="/n/{html.escape(k["id"])}/"><span class="no">{n+1:02d}</span>'
+                f'<li><a href="/n/{html.escape(k["id"])}/"><span class="no">{n + 1:02d}</span>'
                 f'<span class="t">{html.escape(k.get("name") or "")}</span><span class="ar">→</span></a></li>'
             )
         parts.append("</ol>")
@@ -119,7 +337,7 @@ def folder_body(item: dict, items: list[dict]) -> str:
     return "".join(parts)
 
 
-def file_body(item: dict, items: list[dict], doc: dict) -> str:
+def file_body(item: dict, items: list[dict], doc: dict, topic: str | None) -> str:
     folder = next((i for i in items if i.get("id") == item.get("parentId")), None)
     name = item.get("name") or "Untitled"
     content = doc.get("content") or ""
@@ -128,10 +346,12 @@ def file_body(item: dict, items: list[dict], doc: dict) -> str:
         if folder
         else '<a href="/">← All courses</a>'
     )
+    subtitle = f'<p class="lead subtitle">{html.escape(topic)}</p>' if topic else ""
     return (
         f'<p class="crumb">{back}</p>'
         + (f'<p class="eyebrow">{html.escape(folder.get("name") or "")}</p>' if folder else "")
         + f'<h1 class="title">{html.escape(name)}</h1>'
+        + subtitle
         + f"<article>{content}</article>"
     )
 
@@ -165,6 +385,7 @@ def main() -> None:
 
     urls: list[tuple[str, str]] = [("/", "weekly")]
     generated = 0
+    with_topic = 0
 
     for item in items:
         if item.get("archived"):
@@ -195,9 +416,13 @@ def main() -> None:
                 print("missing", doc_path)
                 continue
             doc = json.loads(doc_path.read_text(encoding="utf-8"))
-            body = file_body(item, items, doc)
-            title = f"{name} · Hudson Wang"
-            desc = describe(strip_tags(doc.get("content") or ""), f"Notes: {name}")
+            content = doc.get("content") or ""
+            topic = extract_topic(name, content)
+            if topic:
+                with_topic += 1
+            body = file_body(item, items, doc, topic)
+            title = page_title(name, topic)
+            desc = describe_note(name, topic, content)
             og_type = "article"
 
         dest.write_text(
@@ -211,7 +436,7 @@ def main() -> None:
             ),
             encoding="utf-8",
         )
-        urls.append((f"/n/{iid}/", "weekly" if item.get("type") == "file" else "weekly"))
+        urls.append((f"/n/{iid}/", "weekly"))
         generated += 1
 
     # About page
@@ -251,7 +476,10 @@ def main() -> None:
     lines.append("")
     (ROOT / "sitemap.xml").write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"generated {generated} note/course pages + about + sitemap ({len(urls)} urls)")
+    print(
+        f"generated {generated} note/course pages + about + sitemap "
+        f"({len(urls)} urls; {with_topic} notes with topic subtitles)"
+    )
 
 
 if __name__ == "__main__":
