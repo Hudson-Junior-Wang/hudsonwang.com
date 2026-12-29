@@ -1,0 +1,639 @@
+/* Hudson Wang notes reader — path-based routes for crawlable URLs. */
+const MANIFEST = "/documents/tree.json";
+const SITE_ORIGIN = "https://hudsonwang.com";
+try { localStorage.removeItem("ho.writing.api"); } catch (e) {}
+
+const treeEl = document.getElementById("tree");
+const pageEl = document.getElementById("page");
+const tocEl = document.getElementById("toc");
+const qEl = document.getElementById("q");
+let items = [];
+let pinnedOpen = false;
+const expanded = {};
+const NEW_FOLDER = "adhd";
+const HUES = ["#9a5b3f","#4f7a6b","#5b6fa6","#a0794a","#8a5a8c","#5f8a9a","#a35d5d","#6b7f4a","#7a6a5b","#4a6f8a","#9a6b7a"];
+const yrEl = document.getElementById("yr");
+if (yrEl) yrEl.textContent = new Date().getFullYear();
+
+const esc = (v) => String(v == null ? "" : v)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const num = (n) => Number(n) || 0;
+
+function sanitize(html) {
+  const t = document.createElement("template");
+  t.innerHTML = String(html || "");
+  t.content.querySelectorAll("script,iframe,object,embed,link,base,meta,style,form,input,button,svg,foreignObject,template,video,audio,source")
+    .forEach(n => n.remove());
+  t.content.querySelectorAll("*").forEach(n => {
+    [...n.attributes].forEach(a => {
+      const name = a.name.toLowerCase();
+      const value = a.value.replace(/[\u0000-\u0020\u007f]/g, "");
+      const raster = n.tagName === "IMG" && name === "src" &&
+        /^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value);
+      if (name.startsWith("on") || ["srcdoc", "srcset", "id", "name", "formaction"].includes(name) ||
+          (["href", "src", "xlink:href", "background", "poster"].includes(name) &&
+           !raster && /^(?:javascript|vbscript|data|file|blob):/i.test(value)) ||
+          (name === "style" && /url\s*\(|expression\s*\(|@import/i.test(a.value))) n.removeAttribute(a.name);
+    });
+    if (n.tagName === "IMG") { n.loading = "lazy"; n.decoding = "async"; n.referrerPolicy = "no-referrer"; }
+  });
+  return t.innerHTML;
+}
+
+function fmtTime(ms) {
+  if (!ms) return "—";
+  const d = new Date(Number(ms)), p = (x) => String(x).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+         " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+const childrenOf = (pid) => items
+  .filter(i => (i.parentId || null) === pid && !i.archived)
+  .sort((a, b) => num(a.order) - num(b.order));
+
+function countFiles(pid) {
+  return childrenOf(pid).reduce((acc, k) => acc + (k.type === "folder" ? countFiles(k.id) : 1), 0);
+}
+
+function visibleRoots() {
+  return childrenOf(null).filter(i => i.type !== "folder" || countFiles(i.id) > 0);
+}
+
+function pinnedOf(list) {
+  return list.map((item, index) => ({ item, index, rank:
+      (typeof item.pinOrder === "number" || (typeof item.pinOrder === "string" && item.pinOrder.trim() !== ""))
+        && Number.isFinite(Number(item.pinOrder)) ? Number(item.pinOrder) : index }))
+    .filter(entry => entry.item.pinned && entry.item.type === "file" && !entry.item.archived)
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map(entry => entry.item);
+}
+
+/* ---------- Paths & SEO meta ---------- */
+function routePath(id) {
+  if (!id) return "/";
+  if (id === "__about__") return "/about/";
+  return "/n/" + encodeURIComponent(id) + "/";
+}
+function hrefFor(id) {
+  return routePath(id);
+}
+function parseRoute() {
+  const hash = location.hash || "";
+  if (/^#\/?/.test(hash)) {
+    const raw = decodeURIComponent(hash.replace(/^#\/?/, ""));
+    const path = raw === "about" ? "/about/" : routePath(raw);
+    history.replaceState(null, "", path + location.search);
+  }
+  let path = location.pathname || "/";
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  if (path === "/" || path === "/index.html" || path === "") return "";
+  if (path === "/about" || path === "/about/index.html") return "__about__";
+  const m = path.match(/^\/n\/([^/]+)(?:\/index\.html)?$/);
+  if (m) return decodeURIComponent(m[1]);
+  return "";
+}
+function navigate(id, replace) {
+  const url = routePath(id);
+  if (replace) history.replaceState({ id: id || "" }, "", url);
+  else if (routePath(parseRoute()) !== url) history.pushState({ id: id || "" }, "", url);
+  route();
+}
+function absoluteUrl(path) {
+  try { return new URL(path, SITE_ORIGIN).href; } catch (e) { return SITE_ORIGIN + path; }
+}
+function setMeta(opts) {
+  const title = opts.title || "Hudson Wang · Notes";
+  const desc = opts.description || "Hudson Wang — course notes on psychology, philosophy, neuroscience and project management.";
+  const url = absoluteUrl(opts.path || "/");
+  document.title = title;
+  const ensure = (selector, attr, create) => {
+    let el = document.head.querySelector(selector);
+    if (!el && create) { el = create(); document.head.appendChild(el); }
+    return el;
+  };
+  const descEl = ensure('meta[name="description"]', null, () => {
+    const m = document.createElement("meta"); m.setAttribute("name", "description"); return m;
+  });
+  if (descEl) descEl.setAttribute("content", desc);
+  const canon = ensure('link[rel="canonical"]', null, () => {
+    const l = document.createElement("link"); l.setAttribute("rel", "canonical"); return l;
+  });
+  if (canon) canon.setAttribute("href", url);
+  const setOg = (property, content) => {
+    let el = document.head.querySelector('meta[property="' + property + '"]');
+    if (!el) { el = document.createElement("meta"); el.setAttribute("property", property); document.head.appendChild(el); }
+    el.setAttribute("content", content);
+  };
+  setOg("og:title", title);
+  setOg("og:description", desc);
+  setOg("og:url", url);
+  setOg("og:type", opts.type || "website");
+  setOg("og:site_name", "Hudson Wang");
+  let tw = document.head.querySelector('meta[name="twitter:card"]');
+  if (!tw) { tw = document.createElement("meta"); tw.setAttribute("name", "twitter:card"); document.head.appendChild(tw); }
+  tw.setAttribute("content", "summary");
+}
+
+/* ---------- MathLive lazy load ---------- */
+let mathLivePromise = null;
+function ensureMathLive() {
+  if (window.MathfieldElement || customElements.get("math-field")) return Promise.resolve();
+  if (mathLivePromise) return mathLivePromise;
+  mathLivePromise = new Promise((resolve, reject) => {
+    const addCss = (href) => {
+      if (document.querySelector('link[href="' + href + '"]')) return;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      document.head.appendChild(link);
+    };
+    addCss("/vendor/mathlive/mathlive-fonts.css");
+    addCss("/vendor/mathlive/mathlive-layout.css");
+    const s = document.createElement("script");
+    s.src = "/vendor/mathlive/mathlive.min.js";
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error("MathLive failed to load"));
+    document.head.appendChild(s);
+  });
+  return mathLivePromise;
+}
+async function hydrateFormulas(root) {
+  const fields = root.querySelectorAll("math-field, [data-formula-latex]");
+  if (!fields.length) return;
+  try { await ensureMathLive(); } catch (e) { return; }
+  root.querySelectorAll("article math-field").forEach(function (mf) {
+    const holder = mf.closest("[data-formula-latex]");
+    const latex = (holder && holder.getAttribute("data-formula-latex")) ||
+                  mf.getAttribute("data-formula-latex") || mf.getAttribute("latex") || "";
+    if (latex) { try { mf.value = latex; } catch (e) { mf.setAttribute("latex", latex); } }
+    mf.innerHTML = "";
+    mf.setAttribute("read-only", "");
+    mf.removeAttribute("contenteditable");
+    mf.removeAttribute("tabindex");
+    mf.setAttribute("aria-readonly", "true");
+  });
+  root.querySelectorAll("article .formula-fallback").forEach(el => { el.style.display = "none"; });
+}
+
+/* ---------- Mobile drawer ---------- */
+const mobileQuery = window.matchMedia("(max-width:820px)");
+const sidebar = document.getElementById("site-sidebar");
+const menuToggle = document.getElementById("menu-toggle");
+const backdrop = document.getElementById("drawer-backdrop");
+const closeButton = document.getElementById("drawer-close");
+let menuReturnFocus = null;
+function setMenu(open, restoreFocus = true) {
+  open = Boolean(open && mobileQuery.matches);
+  if (open) menuReturnFocus = document.activeElement;
+  document.body.classList.toggle("menu-open", open);
+  if (menuToggle) menuToggle.setAttribute("aria-expanded", String(open));
+  if (backdrop) backdrop.hidden = !open;
+  if (sidebar) sidebar.inert = mobileQuery.matches && !open;
+  const main = document.querySelector("main");
+  const mobileHeader = document.querySelector(".mobile-header");
+  if (main) main.inert = open;
+  if (mobileHeader) mobileHeader.inert = open;
+  if (!sidebar) return;
+  if (open) {
+    sidebar.setAttribute("role", "dialog");
+    sidebar.setAttribute("aria-modal", "true");
+    if (closeButton) closeButton.focus();
+  } else {
+    sidebar.removeAttribute("role");
+    sidebar.removeAttribute("aria-modal");
+    if (restoreFocus && mobileQuery.matches && menuReturnFocus) menuReturnFocus.focus();
+  }
+}
+if (menuToggle) menuToggle.addEventListener("click", () => setMenu(true));
+if (closeButton) closeButton.addEventListener("click", () => setMenu(false));
+if (backdrop) backdrop.addEventListener("click", () => setMenu(false));
+mobileQuery.addEventListener("change", () => setMenu(false));
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("menu-open")) return;
+  if (e.key === "Escape") { e.preventDefault(); setMenu(false); }
+  if (e.key === "Tab" && sidebar) {
+    const links = [...sidebar.querySelectorAll("a[href],button")].filter(el => el.getClientRects().length);
+    const first = links[0], last = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+if (treeEl) treeEl.addEventListener("click", e => {
+  const node = e.target.closest("a.node:not(.is-folder)");
+  if (node) setMenu(false);
+});
+if (pageEl) pageEl.addEventListener("click", e => {
+  if (e.target.closest("[data-open-menu]")) setMenu(true);
+});
+setMenu(false, false);
+
+/* ---------- Sidebar tree ---------- */
+function renderTree(filter) {
+  if (!treeEl) return;
+  treeEl.innerHTML = "";
+  const q = (filter || "").trim().toLowerCase();
+  const group = (label) => {
+    const g = document.createElement("div");
+    g.className = "grp"; g.textContent = label; treeEl.appendChild(g);
+  };
+  function nodeFor(item) {
+    const node = document.createElement("a");
+    node.className = "node" + (item.type === "folder" ? " is-folder" : "") +
+                     (item.type === "folder" && expanded[item.id] ? " open" : "");
+    node.dataset.id = item.id;
+    node.href = hrefFor(item.id);
+    const tw = document.createElement("span");
+    tw.className = "tw"; tw.textContent = item.type === "folder" ? "▶" : "";
+    node.appendChild(tw);
+    const nm = document.createElement("span");
+    nm.className = "nm"; nm.textContent = item.name || "(Untitled)"; nm.title = item.name || "";
+    node.appendChild(nm);
+    if (item.type === "folder") {
+      const c = document.createElement("span");
+      c.className = "cnt"; c.textContent = countFiles(item.id);
+      node.appendChild(c);
+    }
+    return node;
+  }
+  function add(item, container) {
+    if (item.type === "folder" && countFiles(item.id) === 0 && !q) return;
+    const node = nodeFor(item);
+    container.appendChild(node);
+    if (item.type !== "folder") return;
+    if (!(item.id in expanded)) expanded[item.id] = false;
+    const kids = document.createElement("div");
+    kids.className = "kids";
+    kids.hidden = !expanded[item.id];
+    node.addEventListener("click", (e) => {
+      // Sidebar folders expand/collapse; course pages open from cards/links.
+      e.preventDefault();
+      expanded[item.id] = !expanded[item.id];
+      kids.hidden = !expanded[item.id];
+      node.classList.toggle("open", expanded[item.id]);
+    });
+    childrenOf(item.id).forEach(k => add(k, kids));
+    container.appendChild(kids);
+  }
+  if (q) {
+    const hits = items.filter(i => i.type === "file" && !i.archived &&
+      ((i.name || "") + " " + folderName(i)).toLowerCase().includes(q));
+    group(hits.length + " result" + (hits.length === 1 ? "" : "s"));
+    hits.forEach(i => treeEl.appendChild(nodeFor(i)));
+    markActive();
+    return;
+  }
+  const pinned = pinnedOf(items);
+  if (pinned.length) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "grp pin-toggle";
+    toggle.textContent = "Pinned · " + pinned.length;
+    toggle.setAttribute("aria-controls", "pinned-items");
+    toggle.setAttribute("aria-expanded", String(pinnedOpen));
+    const list = document.createElement("div");
+    list.id = "pinned-items";
+    list.hidden = !pinnedOpen;
+    pinned.forEach(i => add(i, list));
+    toggle.addEventListener("click", () => {
+      pinnedOpen = !pinnedOpen;
+      list.hidden = !pinnedOpen;
+      toggle.setAttribute("aria-expanded", String(pinnedOpen));
+    });
+    treeEl.append(toggle, list);
+  }
+  const roots = visibleRoots();
+  if (roots.length) { group("Courses"); roots.forEach(i => add(i, treeEl)); }
+  if (!items.length) treeEl.innerHTML = '<p class="state">No writing published yet.</p>';
+  markActive();
+}
+function folderName(item) {
+  const f = items.find(i => i.id === item.parentId);
+  return f ? f.name : "";
+}
+function markActive() {
+  if (!treeEl) return;
+  const id = parseRoute();
+  treeEl.querySelectorAll(".node").forEach(n => n.classList.toggle("active", n.dataset.id === id));
+}
+if (qEl) {
+  qEl.addEventListener("input", () => renderTree(qEl.value));
+  qEl.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const first = treeEl && treeEl.querySelector("a.node:not(.is-folder)");
+      if (first) { navigate(first.dataset.id); setMenu(false); }
+    }
+    if (e.key === "Escape") { qEl.value = ""; renderTree(); }
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== qEl && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault(); if (mobileQuery.matches) setMenu(true); if (qEl) qEl.focus();
+  }
+});
+
+/* ---------- SPA link interception ---------- */
+document.addEventListener("click", e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest("a[href]");
+  if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+  const href = a.getAttribute("href") || "";
+  if (!href || href.startsWith("#") && !href.startsWith("#/")) return;
+  let url;
+  try { url = new URL(a.href, location.href); } catch (err) { return; }
+  if (url.origin !== location.origin) return;
+  let path = url.pathname;
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  if (path === "" || path === "/" || path === "/index.html") {
+    e.preventDefault(); navigate(""); return;
+  }
+  if (path === "/about" || path === "/about/index.html") {
+    e.preventDefault(); navigate("__about__"); return;
+  }
+  const m = path.match(/^\/n\/([^/]+)(?:\/index\.html)?$/);
+  if (m) {
+    e.preventDefault();
+    navigate(decodeURIComponent(m[1]));
+  }
+});
+
+/* ---------- Pages ---------- */
+function setToc(list) {
+  if (!pageEl || !tocEl) return;
+  const old = pageEl.querySelector(".itoc"); if (old) old.remove();
+  if (list && list.length >= 3) {
+    const d = document.createElement("details"); d.className = "itoc";
+    d.innerHTML = "<summary>On this page · " + list.length + "</summary>" +
+      list.map(h => '<a class="l' + h.lv + '" href="#' + esc(h.id) + '" data-toc="' + esc(h.id) + '">' + esc(h.text) + "</a>").join("");
+    const art = pageEl.querySelector("article"); if (art) art.before(d);
+  }
+  tocEl.hidden = !list || list.length < 3;
+  if (!tocEl.hidden) {
+    tocEl.innerHTML = '<p class="toc-h">On this page</p>' +
+      list.map(h => '<a class="l' + h.lv + '" href="#' + esc(h.id) + '" data-toc="' + esc(h.id) + '" data-sec="' + esc(h.sec) + '">' + esc(h.text) + "</a>").join("");
+    return;
+  }
+  tocEl.innerHTML = "";
+}
+
+function plainDescription(html, fallback) {
+  const t = document.createElement("template");
+  t.innerHTML = String(html || "");
+  const text = (t.content.textContent || "").replace(/\s+/g, " ").trim();
+  if (!text) return fallback;
+  return text.length > 160 ? text.slice(0, 157) + "…" : text;
+}
+
+function renderHome() {
+  setMeta({
+    title: "Hudson Wang · Notes",
+    description: "Structured study notes on psychology, sociology, philosophy of mind, neuroscience, and project management — readable online, downloadable as Word.",
+    path: "/",
+    type: "website"
+  });
+  setToc(null); pageEl.classList.add("wide");
+  markActive();
+  const folders = visibleRoots();
+  const docs = items.filter(i => i.type === "file" && !i.archived).length;
+  const ordered = [...folders].sort((a, b) => (b.id === NEW_FOLDER) - (a.id === NEW_FOLDER));
+  pageEl.innerHTML = '<div class="fade"><section class="hero">' +
+    '<p class="eyebrow">hudsonwang.com</p>' +
+    '<h1 class="title">Notes &amp; Writing</h1>' +
+    '<p class="lead">Structured study notes on psychology, sociology, philosophy of mind, neuroscience, and project management — readable online, downloadable as Word.</p>' +
+    '<div class="stats"><div class="stat"><b>' + folders.length + '</b><span>Courses</span></div>' +
+    '<div class="stat"><b>' + docs + '</b><span>Documents</span></div></div>' +
+    '<button class="home-picker" type="button" data-open-menu>Browse all notes →</button></section>' +
+    '<p class="sec-h">Courses</p><div class="cards">' +
+    ordered.map((f) => {
+      const kids = childrenOf(f.id), first = kids[0], dc = countFiles(f.id);
+      const hue = HUES[items.filter(i => !i.parentId).indexOf(f) % HUES.length];
+      return '<a class="card" style="--hue:' + hue + '" href="' + esc(hrefFor(f.id)) + '">' +
+        (f.id === NEW_FOLDER ? '<span class="new">NEW</span>' : '') +
+        '<span class="k">' + dc + ' document' + (dc === 1 ? '' : 's') + '</span>' +
+        '<span class="n">' + esc(f.name) + '</span>' +
+        (first ? '<span class="x">' + esc(kids.slice(0, 3).map(k => k.name).join(' · ')) + '</span>' : '') +
+        '</a>';
+    }).join('') + '</div></div>';
+  window.scrollTo(0, 0);
+}
+
+function renderAbout() {
+  setMeta({
+    title: "About · Hudson Wang",
+    description: "Hudson Wang publishes structured study notes on psychology, sociology, philosophy of mind, neuroscience, and project management at hudsonwang.com.",
+    path: "/about/",
+    type: "website"
+  });
+  setToc(null); pageEl.classList.remove("wide"); markActive();
+  const folders = visibleRoots().length;
+  const docs = items.filter(i => i.type === "file" && !i.archived).length;
+  pageEl.innerHTML = '<div class="fade">' +
+    '<p class="crumb"><a href="/">← All courses</a></p>' +
+    '<p class="eyebrow">hudsonwang.com</p>' +
+    '<h1 class="title">About</h1>' +
+    '<div class="about-body">' +
+    '<p>This site collects notes and writing by <strong>Hudson Wang</strong>.</p>' +
+    '<p>It currently publishes structured study notes on psychology, sociology, philosophy of mind, neuroscience, and project management — readable online and downloadable as Word.</p>' +
+    '<p>There are <strong>' + folders + ' courses</strong> and <strong>' + docs + ' documents</strong> available from the homepage and sidebar.</p>' +
+    '<p>Site: <a href="https://hudsonwang.com">hudsonwang.com</a></p>' +
+    '</div></div>';
+  window.scrollTo(0, 0);
+}
+
+function renderFolder(f) {
+  setMeta({
+    title: f.name + " · Hudson Wang",
+    description: "Course notes for " + f.name + " on hudsonwang.com.",
+    path: routePath(f.id),
+    type: "website"
+  });
+  const kids = childrenOf(f.id);
+  const subfolders = kids.filter(k => k.type === "folder"), files = kids.filter(k => k.type !== "folder");
+  const totalDocs = countFiles(f.id);
+  setToc(null);
+  pageEl.classList.toggle("wide", subfolders.length > 0);
+  markActive();
+  const anc = [];
+  let pid = f.parentId;
+  while (pid) {
+    const p = items.find(i => i.id === pid);
+    if (!p) break;
+    anc.unshift(p); pid = p.parentId;
+  }
+  const crumb = '<p class="crumb"><a href="/">' + (anc.length ? 'All courses' : '← All courses') + '</a>' +
+    anc.map(a => '<span>/</span><a href="' + esc(hrefFor(a.id)) + '">' + esc(a.name) + '</a>').join('') +
+    (anc.length ? '<span>/</span><span>' + esc(f.name) + '</span>' : '') + '</p>';
+  const eyebrow = f.parentId && anc.length ? anc[anc.length - 1].name : "Course";
+  const meta = '<p class="meta"><span class="pill">' + totalDocs + ' documents</span>' +
+    (subfolders.length ? '<span class="pill">' + subfolders.length + ' sections</span>' : '') + '</p>';
+  const fileRow = (k, n) => {
+    const raw = String(k.name || ""), m = raw.match(/^(\d+)\s+(.+)$/);
+    const no = m ? m[1] : String(n + 1).padStart(2, "0"), label = m ? m[2] : raw;
+    return '<li><a href="' + esc(hrefFor(k.id)) + '"><span class="no">' + esc(no) + '</span>' +
+      '<span class="t">' + esc(label) + '</span><span class="ar">→</span></a></li>';
+  };
+  const fileList = files.length ? '<ol class="list">' + files.map(fileRow).join('') + '</ol>' : '';
+  const sectionCards = subfolders.length ?
+    '<p class="sec-h">Sections</p><div class="cards">' + subfolders.map((k, n) => {
+      const kKids = childrenOf(k.id), dc = countFiles(k.id);
+      const hue = HUES[(items.filter(i => !i.parentId).indexOf(k) + n) % HUES.length] || HUES[n % HUES.length];
+      return '<a class="card" style="--hue:' + hue + '" href="' + esc(hrefFor(k.id)) + '">' +
+        '<span class="k">' + dc + ' document' + (dc === 1 ? '' : 's') + '</span>' +
+        '<span class="n">' + esc(k.name) + '</span>' +
+        (kKids.length ? '<span class="x">' + esc(kKids.slice(0, 3).map(x => x.name).join(' · ')) + '</span>' : '') +
+        '</a>';
+    }).join('') + '</div>' : '';
+  pageEl.innerHTML = '<div class="fade">' + crumb +
+    '<p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="title">' + esc(f.name) + '</h1>' + meta +
+    (files.length && subfolders.length ? '<p class="sec-h">Overview</p>' : '') +
+    (fileList || (!subfolders.length ? '<p class="state">No documents yet.</p>' : '')) +
+    (subfolders.length && files.length ? '<div style="margin-top:32px">' + sectionCards + '</div>' : sectionCards) +
+    '</div>';
+  window.scrollTo(0, 0);
+}
+
+let renderSeq = 0;
+async function renderDoc(id) {
+  const seq = ++renderSeq;
+  markActive(); pageEl.classList.remove("wide"); setToc(null);
+  const item = items.find(i => i.id === id) || {};
+  const folder = items.find(i => i.id === item.parentId);
+  const back = folder
+    ? '<a href="' + esc(hrefFor(folder.id)) + '">← ' + esc(folder.name) + '</a>'
+    : '<a href="/">← All courses</a>';
+  pageEl.innerHTML = '<p class="crumb">' + back + '</p><p class="state">Loading…</p>';
+  try {
+    if (item.type !== "file" || !item.path) throw new Error("This document is no longer available on the website.");
+    const res = await fetch(item.path, { cache: "no-store" });
+    if (!res.ok) throw new Error("This document is no longer available on the website.");
+    const doc = await res.json();
+    if (seq !== renderSeq) return;
+    const name = item.name || "Untitled";
+    const content = sanitize(doc.content);
+    const text = document.createElement("template");
+    text.innerHTML = content;
+    const words = (text.content.textContent || "").trim().split(/\s+/).length;
+    const cjk = ((text.content.textContent || "").match(/[\u4e00-\u9fff]/g) || []).length;
+    const minutes = Math.max(1, Math.round(words / 230 + cjk / 400));
+    const sibs = folder ? childrenOf(folder.id).filter(s => s.type === "file") : [];
+    const at = sibs.findIndex(s => s.id === id);
+    const prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
+    setMeta({
+      title: name + " · Hudson Wang",
+      description: plainDescription(content, (folder ? folder.name + ": " : "") + name),
+      path: routePath(id),
+      type: "article"
+    });
+    pageEl.innerHTML = '<div class="fade">' +
+      '<p class="crumb">' + back + '</p>' +
+      (folder ? '<p class="eyebrow">' + esc(folder.name) + (at >= 0 ? ' · ' + (at + 1) + ' / ' + sibs.length : '') + '</p>' : '') +
+      '<h1 class="title">' + esc(name) + '</h1>' +
+      '<p class="meta">' +
+        '<span class="pill">' + minutes + ' min read</span>' +
+        '<span>Updated ' + esc(fmtTime(doc.updatedAt || doc.syncedAt).slice(0, 10)) + '</span>' +
+        (doc.download ? '<a class="pill" href="' + esc(doc.download) + '" download="' + esc(name.replace(/[\\/:*?"<>|]/g, "-")) + '.docx">Download Word ↓</a>' : '') +
+      '</p>' +
+      '<article>' + content + '</article>' +
+      ((prev || next) ? '<nav class="pager">' +
+        (prev ? '<a href="' + esc(hrefFor(prev.id)) + '"><span class="d">← Previous</span><span class="t">' + esc(prev.name) + '</span></a>' : '') +
+        (next ? '<a class="nx" href="' + esc(hrefFor(next.id)) + '"><span class="d">Next →</span><span class="t">' + esc(next.name) + '</span></a>' : '') +
+        '</nav>' : '') + '</div>';
+    const firstH = pageEl.querySelector("article > h1:first-child");
+    if (firstH && firstH.textContent.trim().replace(/[_\s]+/g, " ").toLowerCase() === name.toLowerCase()) firstH.remove();
+    pageEl.querySelectorAll("article table").forEach(table => {
+      const scroll = document.createElement("div");
+      scroll.className = "table-scroll";
+      scroll.tabIndex = 0;
+      scroll.setAttribute("role", "region");
+      scroll.setAttribute("aria-label", "Table, scroll horizontally");
+      table.before(scroll);
+      scroll.appendChild(table);
+    });
+    await hydrateFormulas(pageEl);
+    let sec = "";
+    const heads = [...pageEl.querySelectorAll("article h2, article h3")].map((h, n) => {
+      h.id = "s" + (n + 1); const lv = h.tagName === "H2" ? 2 : 3;
+      if (lv === 2) sec = h.id;
+      return { id: h.id, lv, sec: sec || h.id, text: h.textContent.trim() };
+    });
+    setToc(heads);
+    window.scrollTo(0, 0);
+    onScroll();
+  } catch (e) {
+    pageEl.innerHTML = '<p class="crumb">' + back + '</p><p class="state big">' + esc(e.message) + '</p>';
+  }
+}
+
+function tocJump(e) {
+  const a = e.target.closest("a[data-toc]"); if (!a) return;
+  e.preventDefault();
+  const h = document.getElementById(a.dataset.toc); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+if (tocEl) tocEl.addEventListener("click", tocJump);
+if (pageEl) pageEl.addEventListener("click", tocJump);
+
+const progress = document.getElementById("progress"), totop = document.getElementById("totop");
+let lastTocA = null;
+function onScroll() {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  const art = pageEl && pageEl.querySelector("article");
+  if (progress) progress.style.width = art && max > 0 ? (h.scrollTop / max * 100) + "%" : "0";
+  if (totop) totop.classList.toggle("show", h.scrollTop > 700);
+  if (tocEl && !tocEl.hidden) {
+    let cur = null;
+    pageEl.querySelectorAll("article h2[id], article h3[id]").forEach(x => { if (x.getBoundingClientRect().top < 140) cur = x.id; });
+    let curA = null, curSec = null;
+    tocEl.querySelectorAll("a").forEach(a => { const on = a.dataset.toc === cur; a.classList.toggle("on", on); if (on) { curA = a; curSec = a.dataset.sec; } });
+    tocEl.querySelectorAll("a.l2").forEach(a => a.classList.toggle("in", a.dataset.toc === curSec && a !== curA));
+    if (curA && curA !== lastTocA) {
+      lastTocA = curA;
+      const r = curA.getBoundingClientRect(), t = tocEl.getBoundingClientRect();
+      if (r.top < t.top + 40 || r.bottom > t.bottom - 40) tocEl.scrollTop += r.top - t.top - tocEl.clientHeight / 3;
+    }
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+if (totop) totop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+function route() {
+  const id = parseRoute();
+  if (!id) { renderHome(); onScroll(); return; }
+  if (id === "__about__") { renderAbout(); onScroll(); return; }
+  const hit = items.find(i => i.id === id);
+  if (hit && hit.type === "folder") {
+    expanded[id] = true;
+    let pp = hit.parentId;
+    while (pp) { expanded[pp] = true; const p = items.find(i => i.id === pp); pp = p ? p.parentId : null; }
+    renderTree(qEl ? qEl.value : "");
+    renderFolder(hit);
+    onScroll();
+    return;
+  }
+  if (hit && hit.parentId) {
+    let changed = false, pid = hit.parentId;
+    while (pid) {
+      if (!expanded[pid]) { expanded[pid] = true; changed = true; }
+      const p = items.find(i => i.id === pid);
+      pid = p ? p.parentId : null;
+    }
+    if (changed) renderTree(qEl ? qEl.value : "");
+  }
+  renderDoc(id);
+}
+window.addEventListener("popstate", route);
+
+async function load() {
+  try {
+    const res = await fetch(MANIFEST, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const tree = await res.json();
+    items = Array.isArray(tree.items) ? tree.items : [];
+    renderTree();
+    route();
+  } catch (e) {
+    if (treeEl) treeEl.innerHTML = '<p class="state">Unable to load published documents: ' + esc(e.message) + '</p>';
+    if (pageEl) pageEl.innerHTML = '<p class="state big">Unable to load published documents: ' + esc(e.message) + '</p>';
+  }
+}
+load();
