@@ -220,6 +220,10 @@
   }
 
   .about-body{font-family:var(--serif);font-size:19.5px;line-height:1.78;color:var(--body);max-width:620px}
-  .about-body p{margin:0 0 18px}
+  .about-body p,.about-body ul{margin:0 0 18px}
+  .about-body ul{padding-left:1.2em}
+  .about-body li{margin:0 0 8px}
+  .about-body h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;margin:32px 0 12px;color:var(--ink)}
+  .about-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
   .side-foot a{color:var(--muted)}
   .side-foot a:hover{color:var(--accent)}
