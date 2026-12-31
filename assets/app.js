@@ -665,7 +665,7 @@ function renderPrivacy() {
     '<li>Google Drive，以便在上述本人文件夹中创建或写入文件。</li></ul>' +
     '<p>用途仅限上述个人同步。不会出售这些 Google 数据，不会用于广告，也不会用于与该同步无关的其他目的。可随时在 Google 账号的「第三方应用访问权限」中撤销授权；撤销后程序将无法继续访问相关 Google 数据。</p>' +
     '<h2>联系</h2>' +
-    '<p>如有疑问，请联系：<a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
+    '<p>如有疑问，请联系：<a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a> 或 <a href="mailto:hudson.junior.wang@outlook.com">hudson.junior.wang@outlook.com</a></p>' +
     '<p>最后更新：2026-12-31</p>' +
     '<section id="english" class="privacy-en" lang="en" aria-labelledby="privacy-en-title">' +
     '<h2 id="privacy-en-title">Privacy Policy (English)</h2>' +
@@ -681,7 +681,7 @@ function renderPrivacy() {
     '<li>Google Drive, in order to create or write files in the folder above.</li></ul>' +
     '<p>Use is limited to that personal sync. These Google data will not be sold, used for advertising, or used for other purposes unrelated to that sync. Authorization can be revoked at any time under Google Account → Third-party apps with account access; after revocation, the program can no longer access the related Google data.</p>' +
     '<h3>Contact</h3>' +
-    '<p>Questions: <a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
+    '<p>Questions: <a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a> or <a href="mailto:hudson.junior.wang@outlook.com">hudson.junior.wang@outlook.com</a></p>' +
     '<p>Last updated: 2026-12-31</p>' +
     '</section></div></div>';
   if (location.hash === "#english") {
