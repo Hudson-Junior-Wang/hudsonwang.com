@@ -224,6 +224,13 @@
   .about-body ul{padding-left:1.2em}
   .about-body li{margin:0 0 8px}
   .about-body h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.01em;margin:32px 0 12px;color:var(--ink)}
+  .about-body h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px;color:var(--ink)}
   .about-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+  .privacy-actions{margin:0 0 28px}
+  .privacy-jump{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;
+    padding:10px 16px;background:var(--paper);color:var(--accent-ink);font:500 14px var(--sans);
+    box-shadow:var(--shadow);transition:border-color .15s,background .15s,color .15s}
+  .privacy-jump:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+  .privacy-en{margin-top:48px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:88px}
   .side-foot a{color:var(--muted)}
   .side-foot a:hover{color:var(--accent)}

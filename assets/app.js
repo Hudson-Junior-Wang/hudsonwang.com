@@ -83,8 +83,11 @@ function parseRoute() {
   const hash = location.hash || "";
   if (/^#\/?/.test(hash)) {
     const raw = decodeURIComponent(hash.replace(/^#\/?/, ""));
-    const path = raw === "about" ? "/about/" : routePath(raw);
-    history.replaceState(null, "", path + location.search);
+    // Keep in-page anchors (e.g. /privacy/#english); do not treat them as note routes.
+    if (raw && raw !== "english") {
+      const path = raw === "about" ? "/about/" : routePath(raw);
+      history.replaceState(null, "", path + location.search);
+    }
   }
   let path = location.pathname || "/";
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
@@ -621,7 +624,7 @@ function renderAbout() {
 function renderPrivacy() {
   setMeta({
     title: "隐私政策 · Hudson Wang",
-    description: "Hudson Wang（hudsonwang.com）个人网站与个人用途 Google Drive 同步程序的隐私说明。",
+    description: "Hudson Wang（hudsonwang.com）个人网站与个人用途 Google Drive 同步程序的隐私说明。Privacy policy for Hudson Wang’s personal site and personal-use Google Drive sync.",
     path: "/privacy/",
     type: "website"
   });
@@ -631,6 +634,7 @@ function renderPrivacy() {
     '<p class="eyebrow">hudsonwang.com</p>' +
     '<h1 class="title">隐私政策</h1>' +
     '<p class="lead subtitle">Privacy Policy · Hudson Wang</p>' +
+    '<p class="privacy-actions"><a class="privacy-jump" href="#english">English version ↓</a></p>' +
     '<div class="about-body">' +
     '<p>本页说明 <strong>Hudson Wang</strong> 的个人网站 <a href="https://hudsonwang.com">hudsonwang.com</a>，以及本人为个人用途使用的 Google 授权同步程序如何处理信息。这不是法律意见。</p>' +
     '<p>This page describes the personal website of Hudson Wang and a personal-use Google sync tool. It is not legal advice.</p>' +
@@ -647,8 +651,26 @@ function renderPrivacy() {
     '<h2>联系</h2>' +
     '<p>如有疑问，请联系：<a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
     '<p>最后更新：2026-12-31</p>' +
-    '</div></div>';
-  window.scrollTo(0, 0);
+    '<section id="english" class="privacy-en" lang="en" aria-labelledby="privacy-en-title">' +
+    '<h2 id="privacy-en-title">Privacy Policy (English)</h2>' +
+    '<p>This page explains how <strong>Hudson Wang</strong>’s personal website <a href="https://hudsonwang.com">hudsonwang.com</a>, and a Google-authorized sync program used for personal purposes, handle information. This is not legal advice.</p>' +
+    '<h3>This website</h3>' +
+    '<p>hudsonwang.com is a personal notes and writing site. It is publicly readable and does not offer account registration or login.</p>' +
+    '<p>Based on the current site code: this site has <strong>no</strong> advertising system, third-party analytics scripts, or user accounts, and it does <strong>not</strong> actively set cookies for tracking visitors. When you browse, the browser requests static pages and note resources from this site (for example the document index and document content) so the content can be displayed. Site scripts only clear an old <code>localStorage</code> key locally and do not use that to collect personal information.</p>' +
+    '<p>Fonts are loaded through Google Fonts; therefore Google may receive routine technical request information when fonts load (for example an IP address). The site host (such as GitHub Pages) may also keep routine server access logs; that is not a feature implemented by this site’s application code.</p>' +
+    '<h3>Personal-use Google Drive sync</h3>' +
+    '<p>Separately, I authorize a sync program for <strong>personal use only</strong> (not a public commercial service) to upload newly created files from the private GitHub repository <code>Hudson-Junior-Wang/Grok-Build</code> into the <strong>DeepSeek Harness</strong> folder in my own Google Drive.</p>' +
+    '<p>After authorization, the program may access:</p>' +
+    '<ul><li>Google account identity information needed to complete OAuth sign-in;</li>' +
+    '<li>Google Drive, in order to create or write files in the folder above.</li></ul>' +
+    '<p>Use is limited to that personal sync. These Google data will not be sold, used for advertising, or used for other purposes unrelated to that sync. Authorization can be revoked at any time under Google Account → Third-party apps with account access; after revocation, the program can no longer access the related Google data.</p>' +
+    '<h3>Contact</h3>' +
+    '<p>Questions: <a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
+    '<p>Last updated: 2026-12-31</p>' +
+    '</section></div></div>';
+  const jump = location.hash === "#english" && pageEl.querySelector("#english");
+  if (jump) jump.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 function renderFolder(f) {
