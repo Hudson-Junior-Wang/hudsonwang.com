@@ -73,6 +73,7 @@ function pinnedOf(list) {
 function routePath(id) {
   if (!id) return "/";
   if (id === "__about__") return "/about/";
+  if (id === "__privacy__") return "/privacy/";
   return "/n/" + encodeURIComponent(id) + "/";
 }
 function hrefFor(id) {
@@ -89,6 +90,7 @@ function parseRoute() {
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
   if (path === "/" || path === "/index.html" || path === "") return "";
   if (path === "/about" || path === "/about/index.html") return "__about__";
+  if (path === "/privacy" || path === "/privacy/index.html") return "__privacy__";
   const m = path.match(/^\/n\/([^/]+)(?:\/index\.html)?$/);
   if (m) return decodeURIComponent(m[1]);
   return "";
@@ -350,6 +352,9 @@ document.addEventListener("click", e => {
   }
   if (path === "/about" || path === "/about/index.html") {
     e.preventDefault(); navigate("__about__"); return;
+  }
+  if (path === "/privacy" || path === "/privacy/index.html") {
+    e.preventDefault(); navigate("__privacy__"); return;
   }
   const m = path.match(/^\/n\/([^/]+)(?:\/index\.html)?$/);
   if (m) {
@@ -613,6 +618,39 @@ function renderAbout() {
   window.scrollTo(0, 0);
 }
 
+function renderPrivacy() {
+  setMeta({
+    title: "隐私政策 · Hudson Wang",
+    description: "Hudson Wang（hudsonwang.com）个人网站与个人用途 Google Drive 同步程序的隐私说明。",
+    path: "/privacy/",
+    type: "website"
+  });
+  setToc(null); pageEl.classList.remove("wide"); markActive();
+  pageEl.innerHTML = '<div class="fade">' +
+    '<p class="crumb"><a href="/">← All courses</a></p>' +
+    '<p class="eyebrow">hudsonwang.com</p>' +
+    '<h1 class="title">隐私政策</h1>' +
+    '<p class="lead subtitle">Privacy Policy · Hudson Wang</p>' +
+    '<div class="about-body">' +
+    '<p>本页说明 <strong>Hudson Wang</strong> 的个人网站 <a href="https://hudsonwang.com">hudsonwang.com</a>，以及本人为个人用途使用的 Google 授权同步程序如何处理信息。这不是法律意见。</p>' +
+    '<p>This page describes the personal website of Hudson Wang and a personal-use Google sync tool. It is not legal advice.</p>' +
+    '<h2>本网站</h2>' +
+    '<p>hudsonwang.com 是个人笔记与写作站点，公开可读，不提供账号注册或登录。</p>' +
+    '<p>根据当前站点代码：本站<strong>没有</strong>广告系统、第三方分析脚本、用户账号，也<strong>没有</strong>主动设置用于追踪访客的 cookie。浏览时，浏览器会向本站请求静态页面与笔记资源（例如目录清单与文档内容），以便显示内容。站点脚本仅在本地清除一个旧的 <code>localStorage</code> 键，不会借此收集个人资料。</p>' +
+    '<p>字体通过 Google Fonts 加载；因此 Google 可能收到加载字体时的常规技术请求信息（例如 IP 地址）。网站托管方（如 GitHub Pages）也可能保留常规服务器访问日志，这不属于本站应用代码所实现的功能。</p>' +
+    '<h2>个人用途的 Google Drive 同步</h2>' +
+    '<p>除此以外，本人会授权一个<strong>仅供个人使用</strong>的同步程序（不是面向公众的商业服务）：把 GitHub 私有仓库 <code>Hudson-Junior-Wang/Grok-Build</code> 里新创建的文件，上传到本人 Google Drive 中的文件夹 <strong>DeepSeek Harness</strong>。</p>' +
+    '<p>该程序在获得授权后可能访问：</p>' +
+    '<ul><li>用于完成 OAuth 登录所必需的 Google 账号身份信息；</li>' +
+    '<li>Google Drive，以便在上述本人文件夹中创建或写入文件。</li></ul>' +
+    '<p>用途仅限上述个人同步。不会出售这些 Google 数据，不会用于广告，也不会用于与该同步无关的其他目的。可随时在 Google 账号的「第三方应用访问权限」中撤销授权；撤销后程序将无法继续访问相关 Google 数据。</p>' +
+    '<h2>联系</h2>' +
+    '<p>如有疑问，请联系：<a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
+    '<p>最后更新：2026-12-31</p>' +
+    '</div></div>';
+  window.scrollTo(0, 0);
+}
+
 function renderFolder(f) {
   setMeta({
     title: f.name + " · Hudson Wang",
@@ -774,6 +812,7 @@ function route() {
   const id = parseRoute();
   if (!id) { renderHome(); onScroll(); return; }
   if (id === "__about__") { renderAbout(); onScroll(); return; }
+  if (id === "__privacy__") { renderPrivacy(); onScroll(); return; }
   const hit = items.find(i => i.id === id);
   if (hit && hit.type === "folder") {
     expanded[id] = true;
