@@ -357,7 +357,23 @@ document.addEventListener("click", e => {
     e.preventDefault(); navigate("__about__"); return;
   }
   if (path === "/privacy" || path === "/privacy/index.html") {
-    e.preventDefault(); navigate("__privacy__"); return;
+    e.preventDefault();
+    const keepEnglish = url.hash === "#english" || a.classList.contains("privacy-jump");
+    const onPrivacy = parseRoute() === "__privacy__";
+    if (keepEnglish) {
+      if (!onPrivacy) navigate("__privacy__");
+      history.replaceState({ id: "__privacy__" }, "", "/privacy/#english");
+      const english = document.getElementById("english");
+      if (english) english.scrollIntoView();
+      return;
+    }
+    if (onPrivacy) {
+      history.replaceState({ id: "__privacy__" }, "", "/privacy/");
+      route();
+      return;
+    }
+    navigate("__privacy__");
+    return;
   }
   const m = path.match(/^\/n\/([^/]+)(?:\/index\.html)?$/);
   if (m) {
@@ -634,7 +650,7 @@ function renderPrivacy() {
     '<p class="eyebrow">hudsonwang.com</p>' +
     '<h1 class="title">隐私政策</h1>' +
     '<p class="lead subtitle">Privacy Policy · Hudson Wang</p>' +
-    '<p class="privacy-actions"><a class="privacy-jump" href="#english">English version ↓</a></p>' +
+    '<p class="privacy-actions"><a class="privacy-jump" href="/privacy/#english">English version ↓</a></p>' +
     '<div class="about-body">' +
     '<p>本页说明 <strong>Hudson Wang</strong> 的个人网站 <a href="https://hudsonwang.com">hudsonwang.com</a>，以及本人为个人用途使用的 Google 授权同步程序如何处理信息。这不是法律意见。</p>' +
     '<p>This page describes the personal website of Hudson Wang and a personal-use Google sync tool. It is not legal advice.</p>' +
@@ -668,9 +684,11 @@ function renderPrivacy() {
     '<p>Questions: <a href="mailto:hudson.junior.wang@gmail.com">hudson.junior.wang@gmail.com</a></p>' +
     '<p>Last updated: 2026-12-31</p>' +
     '</section></div></div>';
-  const jump = location.hash === "#english" && pageEl.querySelector("#english");
-  if (jump) jump.scrollIntoView();
-  else window.scrollTo(0, 0);
+  if (location.hash === "#english") {
+    const english = pageEl.querySelector("#english");
+    if (english) { english.scrollIntoView(); return; }
+  }
+  window.scrollTo(0, 0);
 }
 
 function renderFolder(f) {
